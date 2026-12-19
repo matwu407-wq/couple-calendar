@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>교대근무 달력</title>
+  <title>파라곤하우스</title>
 
   <!-- PWA 기본 메타 태그 -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="교대근무 달력">
+  <meta name="apple-mobile-web-app-title" content="파라곤하우스">
   <meta name="theme-color" content="#06080d" id="metaThemeColor">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2306080d'/%3E%3Crect x='56' y='56' width='400' height='400' rx='80' fill='%2306b6d4'/%3E%3Ctext x='256' y='298' font-size='132' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23ffffff'%3ECAL%3C/text%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2306080d'/%3E%3Crect x='56' y='56' width='400' height='400' rx='80' fill='%2306b6d4'/%3E%3Ctext x='256' y='298' font-size='132' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23ffffff'%3ECAL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2306080d'/%3E%3Crect x='56' y='56' width='400' height='400' rx='80' fill='%2306b6d4'/%3E%3Ctext x='256' y='310' font-size='180' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23ffffff'%3EPH%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2306080d'/%3E%3Crect x='56' y='56' width='400' height='400' rx='80' fill='%2306b6d4'/%3E%3Ctext x='256' y='310' font-size='180' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23ffffff'%3EPH%3C/text%3E%3C/svg%3E">
 
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -91,7 +91,7 @@
 
     .cal-cell:hover { background-color: var(--bg-cell-hover); }
     .cal-cell:active { transform: scale(0.97); }
-    .cal-cell-other { background-color: var(--bg-cell-other); opacity: 0.45; }
+    .cal-cell-other { background-color: var(--bg-cell-other); opacity: 0.42; }
 
     .cal-cell-today {
       border: 2px solid #06b6d4 !important;
@@ -102,20 +102,13 @@
     .text-muted { color: var(--text-muted); }
     .text-faint { color: var(--text-faint); }
 
-    /* 근무 코드 뱃지 색상 */
-    .badge-DAY { background: #eab308; color: #111827; border: 1px solid rgba(245, 158, 11, 0.65); }
-    .badge-SB { background: #22c55e; color: #052e16; border: 1px solid rgba(34, 197, 94, 0.7); }
-    .badge-MID { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
-    html.dark .badge-MID { background: #334155; color: #f8fafc; border: 1px solid #475569; }
-    .badge-MIDSWI { background: #06b6d4; color: #042f2e; border: 1px solid rgba(6, 182, 212, 0.7); }
-    .badge-SWI { background: #3b82f6; color: #eff6ff; border: 1px solid rgba(59, 130, 246, 0.75); }
-    .badge-BRA { background: rgba(244, 63, 94, 0.13); color: #e11d48; border: 1px solid rgba(244, 63, 94, 0.32); }
-    html.dark .badge-BRA { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.38); }
-    .badge-VAC { background: rgba(16, 185, 129, 0.16); color: #047857; border: 1px solid rgba(16, 185, 129, 0.4); }
-    html.dark .badge-VAC { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.42); }
-    .badge-OFF { background: rgba(100, 116, 139, 0.18); color: #334155; border: 1px solid rgba(100, 116, 139, 0.35); }
-    html.dark .badge-OFF { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
-    .badge-SUB { background: #a855f7; color: #faf5ff; border: 1px solid rgba(168, 85, 247, 0.75); }
+    .memo-preview {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
 
     .swipe-track {
       touch-action: pan-y;
@@ -134,24 +127,19 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-14 selection:bg-cyan-500 selection:text-white">
+<body class="min-h-screen pb-10 selection:bg-cyan-500 selection:text-white">
 
   <!-- 최상단 고정 헤더 -->
   <header class="header-bar backdrop-blur-md sticky top-0 z-40 shadow-sm">
-    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <!-- 좌측: 앱 제목 & 오늘 요약 -->
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <!-- 좌측: 파라곤하우스 제목 + 오늘 날짜 + 동기화 상태 -->
       <div class="flex flex-col gap-1 min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-sm sm:text-base font-extrabold tracking-tight text-main whitespace-nowrap">교대근무 달력</span>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-main whitespace-nowrap">파라곤하우스</span>
           <span id="todayDateLabel" class="text-xs font-semibold text-muted whitespace-nowrap">--</span>
           <span id="todayHolidayTag" class="hidden text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-500 border border-rose-500/30 whitespace-nowrap"></span>
-          <span id="todayOverrideTag" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-500 border border-amber-500/30 whitespace-nowrap">변경</span>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <span id="todayShiftWrap" class="flex items-center gap-1.5">
-            <span class="text-[11px] font-semibold text-muted">오늘</span>
-            <span id="todayShiftBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">--</span>
-          </span>
+        <div class="flex items-center gap-2">
           <span id="syncStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-500/30 bg-slate-500/10 text-muted whitespace-nowrap">
             읽기 전용
           </span>
@@ -161,10 +149,11 @@
       <!-- 우측: 로그인/로그아웃 + 테마 토글 -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="btnGoogleLogin" type="button"
-          class="bg-cyan-600 hover:bg-cyan-500 text-white px-2.5 sm:px-3 h-9 rounded-xl text-[11px] sm:text-xs font-bold shadow transition active:scale-95 whitespace-nowrap">
+          class="bg-cyan-600 hover:bg-cyan-500 text-white px-3 h-9 rounded-xl text-xs font-bold shadow transition active:scale-95 whitespace-nowrap">
           Google 로그인
         </button>
-        <div id="userChip" class="hidden items-center gap-1.5 subtle-box pl-2 pr-1 h-9 rounded-xl">
+        <div id="userChip" class="hidden items-center gap-1.5 subtle-box pl-2.5 pr-1 h-9 rounded-xl">
+          <span id="userColorDot" class="w-2 h-2 rounded-full shrink-0"></span>
           <span id="userDisplayLabel" class="text-[11px] font-bold text-main max-w-[84px] sm:max-w-[120px] truncate"></span>
           <button id="btnLogout" type="button"
             class="px-2 h-7 rounded-lg text-[10px] font-bold text-rose-500 hover:bg-rose-500/10 transition whitespace-nowrap">
@@ -178,34 +167,6 @@
         </button>
       </div>
     </div>
-
-    <!-- 내일·모레 미리보기 + 2월 이후 교대 표시 토글 바 -->
-    <div class="max-w-4xl mx-auto px-3 sm:px-5 pb-2">
-      <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60 dark:border-slate-800/80 text-[11px] sm:text-xs">
-        <div id="previewShiftsBar" class="flex items-center gap-2 sm:gap-3 overflow-x-auto min-w-0">
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-muted font-medium">내일</span>
-            <span id="tomorrowDateMini" class="text-faint font-mono text-[10px]">--</span>
-            <span id="tomorrowBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full">--</span>
-          </div>
-          <span class="text-faint">·</span>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-muted font-medium">모레</span>
-            <span id="afterDateMini" class="text-faint font-mono text-[10px]">--</span>
-            <span id="afterBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full">--</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap">
-            <input id="togglePostFebShift" type="checkbox" class="accent-cyan-500 w-3.5 h-3.5 rounded">
-            <span class="text-[10px] sm:text-[11px] font-semibold text-muted">2월~ 교대 표시</span>
-          </label>
-          <button id="btnScrollExport" type="button" class="text-[10px] sm:text-[11px] font-bold text-cyan-600 dark:text-cyan-400 hover:underline whitespace-nowrap">
-            .ics
-          </button>
-        </div>
-      </div>
-    </div>
   </header>
 
   <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
@@ -214,8 +175,8 @@
     <section id="accessDeniedBanner" class="hidden surface-card border-rose-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-2.5">
       <div class="text-sm sm:text-base font-extrabold text-rose-500">접근이 허용되지 않은 계정입니다</div>
       <p class="text-xs text-muted leading-relaxed">
-        현재 로그인 계정(<span id="deniedEmailText" class="font-mono font-bold text-main"></span>)은 공유 달력 허용 목록에 없습니다.<br>
-        허용된 Google 계정으로 다시 로그인하거나 코드 상단 <code class="font-mono">ALLOWED_EMAILS</code>에 이메일을 추가해 주세요.
+        현재 로그인 계정(<span id="deniedEmailText" class="font-mono font-bold text-main"></span>)은 허용 목록에 없습니다.<br>
+        허용된 Google 계정으로 다시 로그인해 주세요.
       </p>
       <button id="btnDeniedLogout" type="button"
         class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95">
@@ -224,13 +185,13 @@
     </section>
 
     <!-- 로그인 전 읽기 전용 안내 바 -->
-    <section id="loginNoticeBar" class="surface-card rounded-2xl px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <section id="loginNoticeBar" class="surface-card rounded-2xl px-4 py-2.5">
       <p class="text-xs text-muted">
-        로그인 전에는 <strong class="text-main">읽기 전용 미리보기</strong>입니다. Google 로그인 후 둘만의 실시간 일정·메모를 추가·수정할 수 있습니다.
+        로그인 전에는 <strong class="text-main">읽기 전용 미리보기</strong>입니다. Google 로그인 후 날짜를 눌러 공유 메모를 작성·수정할 수 있습니다.
       </p>
     </section>
 
-    <!-- 1. 월간 달력 -->
+    <!-- 월간 공유 달력 -->
     <section class="surface-card rounded-2xl p-3 sm:p-5 shadow-lg overflow-hidden">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-1.5 sm:gap-2">
@@ -238,12 +199,9 @@
             class="subtle-box w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-sm font-bold text-main hover:border-cyan-500 transition active:scale-95">
             ‹
           </button>
-          <div class="text-center min-w-[116px]">
-            <h1 id="calendarMonthTitle" class="text-base sm:text-xl font-extrabold tracking-tight text-main leading-tight">
-              ----.--
-            </h1>
-            <span id="calendarModeBadge" class="text-[10px] font-bold text-cyan-600 dark:text-cyan-400"></span>
-          </div>
+          <h1 id="calendarMonthTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-main min-w-[104px] text-center">
+            ----.--
+          </h1>
           <button id="btnNextMonth" type="button" aria-label="다음 달"
             class="subtle-box w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-sm font-bold text-main hover:border-cyan-500 transition active:scale-95">
             ›
@@ -273,58 +231,22 @@
       </div>
 
       <p class="text-[11px] text-faint mt-3 text-center">
-        날짜를 눌러 공유 일정 추가·수정·삭제 및 교대 변경(~2027.01)을 관리할 수 있습니다. (좌우 스와이프 월 이동)
+        날짜를 눌러 공유 메모를 확인·작성하세요. (좌우 스와이프 월 이동)
       </p>
-    </section>
-
-    <!-- 2. 월간 통계 요약 -->
-    <section class="surface-card rounded-2xl p-4 sm:p-5 shadow-lg">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h2 class="text-sm sm:text-base font-extrabold text-main">월간 요약</h2>
-        <span id="statsMonthSubtitle" class="text-xs font-medium text-muted">--</span>
-      </div>
-      <div id="statsGrid" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
-    </section>
-
-    <!-- 3. .ics 캘린더 내보내기 -->
-    <section id="exportSection" class="surface-card rounded-2xl p-4 sm:p-5 shadow-lg space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-sm sm:text-base font-extrabold text-main">스마트폰 캘린더 내보내기 (.ics)</h2>
-          <p class="text-xs text-muted mt-0.5">교대근무(~2027.01)와 공유 일정을 삼성·구글 캘린더로 내려받아 홈 화면 기본 위젯에 띄울 수 있습니다.</p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <select id="icsRangeSelect" aria-label="내보내기 기간"
-            class="input-field rounded-xl px-2.5 py-2 text-xs font-bold">
-            <option value="3">3개월</option>
-            <option value="6" selected>6개월</option>
-            <option value="12">12개월</option>
-          </select>
-          <button id="btnExportIcs" type="button"
-            class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs px-4 py-2 rounded-xl shadow transition active:scale-95 whitespace-nowrap">
-            .ics 다운로드
-          </button>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between gap-2 flex-wrap pt-1 text-[11px] text-faint">
-        <span>교대 주기(~2027-01-31): DAY → DAY → S/B → MID → MID/SWI → SWI → BRA → BRA</span>
-        <span>2027-02-01부터 공통 달력 자동 전환</span>
-      </div>
     </section>
 
   </main>
 
-  <!-- 날짜 상세 · 다중 일정 · 교대 변경 모달 -->
-  <div id="dayModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4">
-    <div class="surface-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+  <!-- 날짜별 공유 메모 한 장 모달 -->
+  <div id="memoModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4">
+    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h3 id="modalDateTitle" class="text-lg font-extrabold text-main">--</h3>
+            <h2 id="modalDateTitle" class="text-lg font-extrabold text-main">--</h2>
             <span id="modalHolidayTag" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-500"></span>
           </div>
-          <p id="modalBaseInfo" class="text-xs text-muted mt-0.5">--</p>
+          <p id="modalUpdatedMeta" class="text-[11px] text-muted mt-0.5">작성된 메모 없음</p>
         </div>
         <button id="btnCloseModal" type="button" aria-label="닫기"
           class="subtle-box w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-muted hover:text-main shrink-0">
@@ -332,51 +254,29 @@
         </button>
       </div>
 
-      <!-- 교대 근무 변경 섹션 (표시 기간에만 노출) -->
-      <div id="modalShiftSection" class="space-y-2 pb-3 border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-muted">교대 근무 변경 (연차·대근·휴무)</span>
-          <span id="modalShiftHint" class="text-[10px] text-faint"></span>
-        </div>
-        <div id="modalShiftOptions" class="grid grid-cols-5 gap-1.5"></div>
-      </div>
+      <textarea id="modalMemoTextarea" rows="7" maxlength="1000"
+        placeholder="이 날짜의 공유 메모를 자유롭게 적어 주세요."
+        class="input-field w-full rounded-2xl p-3.5 text-sm leading-relaxed resize-none"></textarea>
 
-      <!-- 등록된 공유 일정 목록 -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-muted">이 날의 공유 일정</span>
-          <span id="modalEventCount" class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400">0건</span>
-        </div>
-        <div id="modalEventsList" class="space-y-1.5"></div>
-      </div>
-
-      <!-- 새 일정 추가 / 수정 폼 -->
-      <div id="modalEventForm" class="subtle-box rounded-2xl p-3 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span id="formModeLabel" class="text-xs font-extrabold text-main">새 일정 추가</span>
-          <button id="btnCancelEditEvent" type="button" class="hidden text-[11px] font-bold text-muted hover:text-main">수정 취소</button>
-        </div>
-        <input id="inputEventTitle" type="text" maxlength="60" placeholder="일정 제목 (예: 저녁 약속, 병원, 장보기)"
-          class="input-field w-full rounded-xl px-3 py-2 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <label class="block">
-            <span class="block text-[10px] font-bold text-muted mb-1">작성자 / 표시 이름</span>
-            <input id="inputEventAuthor" type="text" maxlength="12" placeholder="예: 남편 / 와이프"
-              class="input-field w-full rounded-xl px-2.5 py-1.5 text-xs">
-          </label>
-          <div>
-            <span class="block text-[10px] font-bold text-muted mb-1">색상 태그</span>
-            <div id="colorPickerRow" class="flex items-center gap-1.5 pt-0.5"></div>
-          </div>
-        </div>
-        <button id="btnSaveEvent" type="button"
-          class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs py-2.5 rounded-xl shadow transition active:scale-95">
-          일정 저장
+      <div id="modalActionBar" class="flex items-center justify-between gap-2">
+        <button id="btnClearMemo" type="button"
+          class="subtle-box px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-500 hover:border-rose-500 transition active:scale-95">
+          비우기
         </button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelModal" type="button"
+            class="subtle-box px-4 py-2.5 rounded-xl text-xs font-bold text-muted hover:text-main transition">
+            닫기
+          </button>
+          <button id="btnSaveMemo" type="button"
+            class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow transition active:scale-95">
+            저장
+          </button>
+        </div>
       </div>
 
       <div id="modalReadonlyHint" class="hidden text-center text-xs text-muted bg-slate-500/10 rounded-xl py-2.5 px-3">
-        일정 추가·수정·삭제와 근무 변경은 허용된 Google 계정으로 로그인한 뒤 사용할 수 있습니다.
+        메모 작성·수정·삭제는 허용된 Google 계정으로 로그인한 뒤 사용할 수 있습니다.
       </div>
     </div>
   </div>
@@ -399,17 +299,14 @@
       getFirestore,
       collection,
       doc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
       setDoc,
+      deleteDoc,
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     // =========================================================================
     // 1. Firebase 연결 설정 및 허용 이메일 목록
-    //    (와이프 이메일은 ALLOWED_EMAILS 배열에 쉼표로 추가하세요)
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyDgvYsit8ALuuW7tV0zc7pt4Dp2NFXNWZM",
@@ -425,43 +322,13 @@
       "kyena1116@gmail.com"
     ];
 
-    // 이메일별 기본 닉네임 / 색상 (원하면 수정 가능)
     const MEMBER_PROFILES = {
       "matwu407@gmail.com": { label: "남편", color: "#06b6d4" },
       "kyena1116@gmail.com": { label: "와이프", color: "#ec4899" }
     };
 
     // =========================================================================
-    // 2. 교대 주기 및 공통 달력 전환 기준
-    // =========================================================================
-    const SHIFT_CYCLE = ['DAY', 'DAY', 'S/B', 'MID', 'MID/SWI', 'SWI', 'BRA', 'BRA'];
-    const ANCHOR_UTC = Date.UTC(2026, 11, 19); // 2026-12-19 = MID (index 3)
-    const ANCHOR_INDEX = 3;
-    const SHIFT_CUTOFF_YMD = '2027-01-31'; // 이 날짜까지 기본 교대 표시, 2027-02-01부터 공통 달력 자동 전환
-
-    const SHIFT_META = {
-      'DAY':     { code: 'DAY',     label: 'DAY',     desc: '주간 근무', badgeClass: 'badge-DAY' },
-      'S/B':     { code: 'S/B',     label: 'S/B',     desc: '대기 근무', badgeClass: 'badge-SB' },
-      'MID':     { code: 'MID',     label: 'MID',     desc: '미드 근무', badgeClass: 'badge-MID' },
-      'MID/SWI': { code: 'MID/SWI', label: 'MID/SWI', desc: '미드·스윙', badgeClass: 'badge-MIDSWI' },
-      'SWI':     { code: 'SWI',     label: 'SWI',     desc: '스윙 근무', badgeClass: 'badge-SWI' },
-      'BRA':     { code: 'BRA',     label: 'BRA',     desc: '휴무 (BRA)', badgeClass: 'badge-BRA' },
-      'VAC':     { code: 'VAC',     label: '연차',    desc: '연차/휴가', badgeClass: 'badge-VAC' },
-      'OFF':     { code: 'OFF',     label: '휴무',    desc: '개인 휴무', badgeClass: 'badge-OFF' },
-      'SUB':     { code: 'SUB',     label: '대근',    desc: '대근/추가', badgeClass: 'badge-SUB' }
-    };
-
-    const EVENT_COLORS = [
-      { hex: '#06b6d4', name: '시안' },
-      { hex: '#ec4899', name: '핑크' },
-      { hex: '#8b5cf6', name: '퍼플' },
-      { hex: '#10b981', name: '그린' },
-      { hex: '#f59e0b', name: '앰버' },
-      { hex: '#f43f5e', name: '로즈' }
-    ];
-
-    // =========================================================================
-    // 3. 2025~2028년 한국 법정 공휴일 및 대체공휴일
+    // 2. 2025~2028년 한국 법정 공휴일 및 대체공휴일
     // =========================================================================
     const HOLIDAYS = {
       // 2025년
@@ -521,16 +388,9 @@
     };
 
     const DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
-
-    // =========================================================================
-    // 4. 안전한 로컬 저장소 래퍼
-    // =========================================================================
-    const STORAGE_KEYS = {
-      THEME: 'couple_cal_theme',
-      SHOW_POST_FEB: 'couple_cal_show_post_feb',
-      AUTHOR_NAME: 'couple_cal_author_name'
-    };
+    const STORAGE_KEY_THEME = 'paragon_house_theme';
     const memStore = {};
+
     function readStorage(k) {
       try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] ?? null; }
     }
@@ -540,25 +400,16 @@
     }
 
     // =========================================================================
-    // 5. 앱 상태 & Firebase 핸들
+    // 3. 앱 상태 & Firebase 초기화
     // =========================================================================
     const nowInit = new Date();
     let viewYear = nowInit.getFullYear();
     let viewMonth = nowInit.getMonth();
-    let showPostFebShift = readStorage(STORAGE_KEYS.SHOW_POST_FEB) === '1';
-
     let currentUser = null;
     let isAuthorized = false;
-    let shiftOverrides = {}; // { 'YYYY-MM-DD': 'VAC' }
-    let sharedEvents = [];   // [{ id, date, title, color, authorLabel, authorEmail }]
-    let unsubEvents = null;
-    let unsubShifts = null;
-
-    let modalState = {
-      ymd: null,
-      editingEventId: null,
-      selectedColor: EVENT_COLORS[0].hex
-    };
+    let memosMap = {}; // { 'YYYY-MM-DD': { text, updatedBy, updatedByEmail, updatedAt } }
+    let unsubMemos = null;
+    let activeModalYmd = null;
     let toastTimer = null;
 
     let app = null;
@@ -574,7 +425,7 @@
     }
 
     // =========================================================================
-    // 6. 날짜 · 교대 · 일정 유틸
+    // 4. 유틸 함수
     // =========================================================================
     function pad2(n) { return String(n).padStart(2, '0'); }
     function toYmd(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
@@ -587,52 +438,19 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[ch]));
     }
-    function getBaseShift(date) {
-      const targetUtc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-      const diffDays = Math.round((targetUtc - ANCHOR_UTC) / 86400000);
-      const idx = ((ANCHOR_INDEX + diffDays) % SHIFT_CYCLE.length + SHIFT_CYCLE.length) % SHIFT_CYCLE.length;
-      return SHIFT_CYCLE[idx];
+    function getMemberProfile(email) {
+      const normalized = (email || '').toLowerCase();
+      return MEMBER_PROFILES[normalized] || { label: normalized ? normalized.split('@')[0] : '공유', color: '#06b6d4' };
     }
-    function shouldShowShiftForYmd(ymd) {
-      return ymd <= SHIFT_CUTOFF_YMD || showPostFebShift;
-    }
-    function getEffectiveDay(date) {
-      const ymd = toYmd(date);
-      const baseShift = getBaseShift(date);
-      const ovShift = shiftOverrides[ymd] || null;
-      const showShift = shouldShowShiftForYmd(ymd);
-      const shift = (ovShift && SHIFT_META[ovShift]) ? ovShift : baseShift;
-      return {
-        ymd,
-        showShift,
-        baseShift,
-        shift,
-        isOverridden: showShift && !!(ovShift && ovShift !== baseShift),
-        holiday: HOLIDAYS[ymd] || '',
-        events: sharedEvents.filter(ev => ev.date === ymd)
-      };
-    }
-
-    function getDefaultAuthorLabel() {
-      if (currentUser && currentUser.email) {
-        const email = currentUser.email.toLowerCase();
-        const saved = readStorage(`${STORAGE_KEYS.AUTHOR_NAME}_${email}`);
-        if (saved) return saved;
-        if (MEMBER_PROFILES[email]) return MEMBER_PROFILES[email].label;
-        return currentUser.displayName || email.split('@')[0];
-      }
-      return '나';
-    }
-    function getDefaultAuthorColor() {
-      if (currentUser && currentUser.email) {
-        const email = currentUser.email.toLowerCase();
-        if (MEMBER_PROFILES[email]) return MEMBER_PROFILES[email].color;
-      }
-      return EVENT_COLORS[0].hex;
+    function formatUpdatedAt(ts) {
+      if (!ts) return '';
+      const d = typeof ts.toDate === 'function' ? ts.toDate() : (ts instanceof Date ? ts : null);
+      if (!d) return '';
+      return `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
     }
 
     // =========================================================================
-    // 7. 테마 & 토스트
+    // 5. 테마 & 토스트
     // =========================================================================
     function applyTheme(theme) {
       const html = document.documentElement;
@@ -647,7 +465,7 @@
         icon.textContent = '☀️';
         if (meta) meta.setAttribute('content', '#06080d');
       }
-      writeStorage(STORAGE_KEYS.THEME, theme);
+      writeStorage(STORAGE_KEY_THEME, theme);
     }
 
     function showToast(msg) {
@@ -664,11 +482,10 @@
     }
 
     // =========================================================================
-    // 8. 인증 및 Firestore 실시간 동기화
+    // 6. 인증 & Firestore 실시간 동기화 (memos/{YYYY-MM-DD})
     // =========================================================================
     function detachListeners() {
-      if (unsubEvents) { unsubEvents(); unsubEvents = null; }
-      if (unsubShifts) { unsubShifts(); unsubShifts = null; }
+      if (unsubMemos) { unsubMemos(); unsubMemos = null; }
     }
 
     function setSyncBadge(state, text) {
@@ -685,54 +502,34 @@
       el.textContent = text;
     }
 
-    function attachFirestoreListeners() {
+    function attachMemosListener() {
       if (!db) return;
       detachListeners();
       setSyncBadge('live', '실시간 동기화 연결 중...');
 
       try {
-        unsubEvents = onSnapshot(
-          collection(db, 'events'),
-          (snap) => {
-            sharedEvents = snap.docs
-              .map(d => ({ id: d.id, ...d.data() }))
-              .filter(ev => ev && ev.date && ev.title)
-              .sort((a, b) => (a.date || '').localeCompare(b.date || '') || ((a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0)));
-            setSyncBadge('live', '● 실시간 동기화 중');
-            refreshAll();
-            if (!document.getElementById('dayModal').classList.contains('hidden') && modalState.ymd) {
-              renderModalEventsList(modalState.ymd);
-            }
-          },
-          (err) => {
-            console.warn('events snapshot error:', err);
-            setSyncBadge('error', '권한/네트워크 확인 필요');
-            showToast('Firestore 읽기 권한 또는 보안 규칙을 확인해 주세요.');
-          }
-        );
-
-        unsubShifts = onSnapshot(
-          collection(db, 'shiftOverrides'),
+        unsubMemos = onSnapshot(
+          collection(db, 'memos'),
           (snap) => {
             const next = {};
             snap.docs.forEach(d => {
               const data = d.data();
-              if (data && data.shift && SHIFT_META[data.shift]) {
-                next[d.id] = data.shift;
+              if (data && typeof data.text === 'string' && data.text.trim().length > 0) {
+                next[d.id] = data;
               }
             });
-            shiftOverrides = next;
-            refreshAll();
-            if (!document.getElementById('dayModal').classList.contains('hidden') && modalState.ymd) {
-              renderModalShiftSection(modalState.ymd);
-            }
+            memosMap = next;
+            setSyncBadge('live', '● 실시간 동기화 중');
+            renderCalendar();
           },
           (err) => {
-            console.warn('shiftOverrides snapshot error:', err);
+            console.warn('memos snapshot error:', err);
+            setSyncBadge('error', '권한/네트워크 확인 필요');
+            showToast('Firestore 보안 규칙(memos)을 확인해 주세요.');
           }
         );
       } catch (err) {
-        console.warn('attachFirestoreListeners error:', err);
+        console.warn('attachMemosListener error:', err);
         setSyncBadge('error', '동기화 오류');
       }
     }
@@ -740,6 +537,7 @@
     function updateAuthUI() {
       const loginBtn = document.getElementById('btnGoogleLogin');
       const userChip = document.getElementById('userChip');
+      const userDot = document.getElementById('userColorDot');
       const userLabel = document.getElementById('userDisplayLabel');
       const notice = document.getElementById('loginNoticeBar');
       const denied = document.getElementById('accessDeniedBanner');
@@ -754,10 +552,12 @@
         return;
       }
 
+      const profile = getMemberProfile(currentUser.email);
       loginBtn.classList.add('hidden');
       userChip.classList.remove('hidden');
       userChip.classList.add('flex');
-      userLabel.textContent = getDefaultAuthorLabel();
+      userDot.style.backgroundColor = profile.color;
+      userLabel.textContent = profile.label;
       notice.classList.add('hidden');
 
       if (!isAuthorized) {
@@ -777,12 +577,11 @@
         updateAuthUI();
 
         if (isAuthorized) {
-          attachFirestoreListeners();
+          attachMemosListener();
         } else {
           detachListeners();
-          shiftOverrides = {};
-          sharedEvents = [];
-          refreshAll();
+          memosMap = {};
+          renderCalendar();
         }
       });
     }
@@ -819,83 +618,25 @@
     }
 
     // =========================================================================
-    // 9. 상단 헤더 렌더링
+    // 7. 헤더 & 달력 렌더링
     // =========================================================================
     function renderHeader() {
       const today = new Date();
-      const tInfo = getEffectiveDay(today);
-
+      const ymd = toYmd(today);
       document.getElementById('todayDateLabel').textContent =
         `${today.getMonth() + 1}월 ${today.getDate()}일 (${DOW_KO[today.getDay()]})`;
 
       const hTag = document.getElementById('todayHolidayTag');
-      if (tInfo.holiday) {
-        hTag.textContent = tInfo.holiday;
+      if (HOLIDAYS[ymd]) {
+        hTag.textContent = HOLIDAYS[ymd];
         hTag.classList.remove('hidden');
       } else {
         hTag.classList.add('hidden');
       }
-
-      const ovTag = document.getElementById('todayOverrideTag');
-      ovTag.classList.toggle('hidden', !tInfo.isOverridden);
-
-      const shiftWrap = document.getElementById('todayShiftWrap');
-      const previewBar = document.getElementById('previewShiftsBar');
-
-      if (tInfo.showShift) {
-        shiftWrap.classList.remove('hidden');
-        const tMeta = SHIFT_META[tInfo.shift];
-        const badge = document.getElementById('todayShiftBadge');
-        badge.className = `text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap ${tMeta.badgeClass}`;
-        badge.textContent = tMeta.label;
-      } else {
-        shiftWrap.classList.add('hidden');
-      }
-
-      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
-      const after = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 2);
-      const tmInfo = getEffectiveDay(tomorrow);
-      const afInfo = getEffectiveDay(after);
-
-      if (tmInfo.showShift || afInfo.showShift) {
-        previewBar.classList.remove('opacity-40');
-        document.getElementById('tomorrowDateMini').textContent = `${tomorrow.getMonth() + 1}/${tomorrow.getDate()}(${DOW_KO[tomorrow.getDay()]})`;
-        const tmBadge = document.getElementById('tomorrowBadge');
-        if (tmInfo.showShift) {
-          tmBadge.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-full ${SHIFT_META[tmInfo.shift].badgeClass}`;
-          tmBadge.textContent = SHIFT_META[tmInfo.shift].label;
-        } else {
-          tmBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-muted';
-          tmBadge.textContent = '공통';
-        }
-
-        document.getElementById('afterDateMini').textContent = `${after.getMonth() + 1}/${after.getDate()}(${DOW_KO[after.getDay()]})`;
-        const afBadge = document.getElementById('afterBadge');
-        if (afInfo.showShift) {
-          afBadge.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-full ${SHIFT_META[afInfo.shift].badgeClass}`;
-          afBadge.textContent = SHIFT_META[afInfo.shift].label;
-        } else {
-          afBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/15 text-muted';
-          afBadge.textContent = '공통';
-        }
-      } else {
-        previewBar.classList.add('opacity-40');
-      }
     }
 
-    // =========================================================================
-    // 10. 월간 달력 & 통계 렌더링
-    // =========================================================================
     function renderCalendar() {
       document.getElementById('calendarMonthTitle').textContent = `${viewYear}.${pad2(viewMonth + 1)}`;
-
-      const firstYmd = `${viewYear}-${pad2(viewMonth + 1)}-01`;
-      const modeEl = document.getElementById('calendarModeBadge');
-      if (firstYmd > SHIFT_CUTOFF_YMD && !showPostFebShift) {
-        modeEl.textContent = '공통 달력';
-      } else {
-        modeEl.textContent = '교대 + 공통 일정';
-      }
 
       const grid = document.getElementById('calendarGrid');
       const firstDay = new Date(viewYear, viewMonth, 1);
@@ -919,386 +660,136 @@
           cellDate = new Date(viewYear, viewMonth, i - startWeekday + 1);
         }
 
-        const info = getEffectiveDay(cellDate);
+        const ymd = toYmd(cellDate);
         const dow = cellDate.getDay();
-        const isToday = info.ymd === todayYmd;
+        const isToday = ymd === todayYmd;
+        const holiday = HOLIDAYS[ymd] || '';
+        const shortHoliday = holiday ? holiday.replace(' 연휴', '') : '';
+        const memo = memosMap[ymd] || null;
+        const author = memo ? getMemberProfile(memo.updatedByEmail) : null;
 
         let dateColorClass = 'text-main';
-        if (dow === 0 || info.holiday) dateColorClass = 'text-rose-500';
+        if (dow === 0 || holiday) dateColorClass = 'text-rose-500';
         else if (dow === 6) dateColorClass = 'text-blue-500';
 
         const displayDay = (cellDate.getDate() === 1 && !isCurrentMonth)
           ? `${cellDate.getMonth() + 1}.1`
           : String(cellDate.getDate());
 
-        const shortHoliday = info.holiday ? info.holiday.replace(' 연휴', '') : '';
-        const visibleEvents = info.events.slice(0, 2);
-        const extraCount = info.events.length - visibleEvents.length;
-
-        const shiftBadgeHtml = info.showShift
-          ? `<span class="text-[9px] sm:text-[10.5px] font-extrabold px-1 sm:px-2 py-0.5 rounded-full leading-tight max-w-full truncate ${SHIFT_META[info.shift].badgeClass}">${SHIFT_META[info.shift].label}</span>`
-          : '';
-
-        const eventsHtml = visibleEvents.map(ev => `
-          <span class="w-full text-[8.5px] sm:text-[9.5px] font-semibold px-1 py-0.5 rounded leading-none truncate text-left text-white"
-            style="background-color:${escapeHtml(ev.color || '#06b6d4')}">
-            ${escapeHtml(ev.title)}
-          </span>
-        `).join('') + (extraCount > 0 ? `<span class="text-[8.5px] font-bold text-muted leading-none">+${extraCount}개</span>` : '');
-
         html.push(`
-          <button type="button" data-ymd="${info.ymd}"
-            class="cal-cell ${isCurrentMonth ? '' : 'cal-cell-other'} ${isToday ? 'cal-cell-today' : ''} rounded-xl p-1 sm:p-1.5 min-h-[76px] sm:min-h-[90px] flex flex-col items-center justify-start gap-1 text-center relative overflow-hidden">
-            <div class="w-full flex items-center justify-between px-0.5 leading-none">
+          <button type="button" data-ymd="${ymd}"
+            class="cal-cell ${isCurrentMonth ? '' : 'cal-cell-other'} ${isToday ? 'cal-cell-today' : ''} rounded-xl p-1.5 sm:p-2 min-h-[78px] sm:min-h-[96px] flex flex-col items-start justify-start gap-1 text-left relative overflow-hidden">
+            <div class="w-full flex items-center justify-between gap-1 leading-none">
               <span class="text-[11px] sm:text-xs font-bold ${dateColorClass}">${displayDay}</span>
-              ${info.isOverridden ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-400" title="근무 변경됨"></span>' : ''}
+              ${memo ? `<span class="w-2 h-2 rounded-full shrink-0" style="background-color:${escapeHtml(author.color)}" title="${escapeHtml(memo.updatedBy || author.label)}"></span>` : ''}
             </div>
-            ${shiftBadgeHtml}
-            ${shortHoliday ? `<span class="text-[8.5px] sm:text-[9.5px] font-semibold text-rose-500 leading-tight truncate max-w-full">${escapeHtml(shortHoliday)}</span>` : ''}
-            ${eventsHtml}
+            ${shortHoliday ? `<span class="text-[9px] sm:text-[10px] font-semibold text-rose-500 leading-tight truncate max-w-full">${escapeHtml(shortHoliday)}</span>` : ''}
+            ${memo ? `
+              <div class="w-full mt-0.5 rounded-lg px-1.5 py-1 text-[9px] sm:text-[10.5px] font-medium leading-tight memo-preview text-main"
+                style="background-color:${escapeHtml(author.color)}20; border-left: 2.5px solid ${escapeHtml(author.color)};">
+                ${escapeHtml(memo.text)}
+              </div>
+            ` : ''}
           </button>
         `);
       }
 
       grid.innerHTML = html.join('');
-      renderStats(daysInMonth);
-    }
-
-    function renderStats(daysInMonth) {
-      document.getElementById('statsMonthSubtitle').textContent = `${viewYear}년 ${viewMonth + 1}월 기준`;
-
-      const counts = { 'DAY': 0, 'S/B': 0, 'MID': 0, 'MID/SWI': 0, 'SWI': 0, 'BRA': 0, 'CHANGED': 0, 'EVENTS': 0 };
-      let hasAnyShift = false;
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const info = getEffectiveDay(new Date(viewYear, viewMonth, d));
-        counts.EVENTS += info.events.length;
-        if (info.showShift) {
-          hasAnyShift = true;
-          if (counts[info.shift] !== undefined) counts[info.shift]++;
-          if (info.isOverridden || info.shift === 'VAC' || info.shift === 'OFF' || info.shift === 'SUB') {
-            counts.CHANGED++;
-          }
-        }
-      }
-
-      const grid = document.getElementById('statsGrid');
-      if (!hasAnyShift) {
-        grid.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2';
-        grid.innerHTML = `
-          <div class="subtle-box rounded-xl p-3 flex flex-col items-center justify-center gap-1">
-            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-600 dark:text-cyan-300">공유 일정</span>
-            <span class="text-xl font-black font-mono text-main leading-none">${counts.EVENTS}<span class="text-xs font-semibold text-muted ml-0.5">건</span></span>
-          </div>
-          <div class="subtle-box rounded-xl p-3 flex flex-col items-center justify-center gap-1">
-            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-slate-500/20 text-muted">달력 모드</span>
-            <span class="text-sm font-extrabold text-main">공통 달력</span>
-          </div>
-        `;
-        return;
-      }
-
-      grid.className = 'grid grid-cols-4 sm:grid-cols-8 gap-2';
-      const items = [
-        { key: 'DAY',     label: 'DAY',      badge: 'badge-DAY' },
-        { key: 'S/B',     label: 'S/B',      badge: 'badge-SB' },
-        { key: 'MID',     label: 'MID',      badge: 'badge-MID' },
-        { key: 'MID/SWI', label: 'MID/SWI',  badge: 'badge-MIDSWI' },
-        { key: 'SWI',     label: 'SWI',      badge: 'badge-SWI' },
-        { key: 'BRA',     label: 'BRA',      badge: 'badge-BRA' },
-        { key: 'CHANGED', label: '변경/휴가', badge: 'badge-VAC' },
-        { key: 'EVENTS',  label: '일정',     badge: 'bg-cyan-500/20 text-cyan-600 dark:text-cyan-300', unit: '건' }
-      ];
-
-      grid.innerHTML = items.map(item => `
-        <div class="subtle-box rounded-xl p-2 sm:p-2.5 flex flex-col items-center justify-center gap-1">
-          <span class="text-[9.5px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap ${item.badge}">${item.label}</span>
-          <span class="text-base sm:text-lg font-black font-mono text-main leading-none">${counts[item.key]}<span class="text-[10px] font-semibold text-muted ml-0.5">${item.unit || '일'}</span></span>
-        </div>
-      `).join('');
     }
 
     // =========================================================================
-    // 11. 날짜 상세 모달 (다중 공유 일정 CRUD + 교대 변경)
+    // 8. 공유 메모 한 장 모달
     // =========================================================================
-    function renderColorPicker() {
-      document.getElementById('colorPickerRow').innerHTML = EVENT_COLORS.map(c => `
-        <button type="button" data-color="${c.hex}" title="${c.name}" aria-label="${c.name}"
-          class="w-6 h-6 rounded-full transition transform hover:scale-110 ${modalState.selectedColor === c.hex ? 'ring-2 ring-offset-2 ring-cyan-500 dark:ring-offset-slate-900 scale-110' : ''}"
-          style="background-color:${c.hex}"></button>
-      `).join('');
-    }
-
-    function renderModalShiftSection(ymd) {
-      const section = document.getElementById('modalShiftSection');
+    function openMemoModal(ymd) {
+      activeModalYmd = ymd;
       const d = parseYmd(ymd);
-      const info = getEffectiveDay(d);
-      if (!info.showShift) {
-        section.classList.add('hidden');
-        document.getElementById('modalBaseInfo').textContent = '공통 달력 날짜';
-        return;
-      }
-
-      section.classList.remove('hidden');
-      document.getElementById('modalBaseInfo').textContent =
-        `기본 주기: ${SHIFT_META[info.baseShift].label} (${SHIFT_META[info.baseShift].desc})`;
-      document.getElementById('modalShiftHint').textContent = isAuthorized ? '터치 즉시 저장' : '읽기 전용';
-
-      const currentOv = shiftOverrides[ymd] || 'BASE';
-      const options = [
-        { val: 'BASE', label: '기본' },
-        { val: 'DAY', label: 'DAY' },
-        { val: 'S/B', label: 'S/B' },
-        { val: 'MID', label: 'MID' },
-        { val: 'MID/SWI', label: 'MID/SWI' },
-        { val: 'SWI', label: 'SWI' },
-        { val: 'BRA', label: 'BRA' },
-        { val: 'VAC', label: '연차' },
-        { val: 'SUB', label: '대근' },
-        { val: 'OFF', label: '휴무' }
-      ];
-
-      document.getElementById('modalShiftOptions').innerHTML = options.map(opt => {
-        const selected = currentOv === opt.val;
-        return `
-          <button type="button" data-shift-opt="${opt.val}" ${isAuthorized ? '' : 'disabled'}
-            class="rounded-xl px-1 py-2 text-center border text-[10.5px] font-bold transition ${
-              selected
-                ? 'border-cyan-500 bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 ring-1 ring-cyan-500'
-                : 'subtle-box text-main hover:border-cyan-500/60'
-            } ${isAuthorized ? 'active:scale-95' : 'opacity-60 cursor-not-allowed'}">
-            ${opt.label}
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderModalEventsList(ymd) {
-      const list = sharedEvents.filter(ev => ev.date === ymd);
-      document.getElementById('modalEventCount').textContent = `${list.length}건`;
-      const container = document.getElementById('modalEventsList');
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="text-xs text-faint py-3 text-center subtle-box rounded-xl">등록된 일정이 없습니다.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(ev => `
-        <div class="subtle-box rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${escapeHtml(ev.color || '#06b6d4')}"></span>
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-main truncate">${escapeHtml(ev.title)}</div>
-              <div class="text-[10px] text-muted truncate">${escapeHtml(ev.authorLabel || '공유')}</div>
-            </div>
-          </div>
-          ${isAuthorized ? `
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-edit-id="${escapeHtml(ev.id)}" class="px-2 py-1 rounded-lg text-[10px] font-bold text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10">수정</button>
-              <button type="button" data-del-id="${escapeHtml(ev.id)}" class="px-2 py-1 rounded-lg text-[10px] font-bold text-rose-500 hover:bg-rose-500/10">삭제</button>
-            </div>
-          ` : ''}
-        </div>
-      `).join('');
-    }
-
-    function resetEventForm() {
-      modalState.editingEventId = null;
-      modalState.selectedColor = getDefaultAuthorColor();
-      document.getElementById('formModeLabel').textContent = '새 일정 추가';
-      document.getElementById('btnCancelEditEvent').classList.add('hidden');
-      document.getElementById('btnSaveEvent').textContent = '일정 저장';
-      document.getElementById('inputEventTitle').value = '';
-      document.getElementById('inputEventAuthor').value = getDefaultAuthorLabel();
-      renderColorPicker();
-    }
-
-    function openDayModal(ymd) {
-      modalState.ymd = ymd;
-      const d = parseYmd(ymd);
-      const info = getEffectiveDay(d);
+      const holiday = HOLIDAYS[ymd] || '';
+      const memo = memosMap[ymd] || null;
 
       document.getElementById('modalDateTitle').textContent =
         `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW_KO[d.getDay()]})`;
 
       const hTag = document.getElementById('modalHolidayTag');
-      if (info.holiday) {
-        hTag.textContent = info.holiday;
+      if (holiday) {
+        hTag.textContent = holiday;
         hTag.classList.remove('hidden');
       } else {
         hTag.classList.add('hidden');
       }
 
-      renderModalShiftSection(ymd);
-      renderModalEventsList(ymd);
-      resetEventForm();
+      const metaEl = document.getElementById('modalUpdatedMeta');
+      if (memo) {
+        const prof = getMemberProfile(memo.updatedByEmail);
+        const timeStr = formatUpdatedAt(memo.updatedAt);
+        metaEl.textContent = `마지막 수정: ${memo.updatedBy || prof.label}${timeStr ? ' · ' + timeStr : ''}`;
+      } else {
+        metaEl.textContent = '작성된 메모 없음';
+      }
 
-      document.getElementById('modalEventForm').classList.toggle('hidden', !isAuthorized);
+      const ta = document.getElementById('modalMemoTextarea');
+      ta.value = memo ? memo.text : '';
+      ta.disabled = !isAuthorized;
+
+      document.getElementById('modalActionBar').classList.toggle('hidden', !isAuthorized);
       document.getElementById('modalReadonlyHint').classList.toggle('hidden', isAuthorized);
+      document.getElementById('btnClearMemo').classList.toggle('invisible', !memo);
 
-      const modal = document.getElementById('dayModal');
+      const modal = document.getElementById('memoModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      if (isAuthorized) {
+        setTimeout(() => ta.focus(), 60);
+      }
     }
 
-    function closeDayModal() {
-      const modal = document.getElementById('dayModal');
+    function closeMemoModal() {
+      const modal = document.getElementById('memoModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      modalState.ymd = null;
-      modalState.editingEventId = null;
+      activeModalYmd = null;
     }
 
-    async function saveShiftOverride(shiftVal) {
-      if (!isAuthorized || !db || !modalState.ymd) return;
-      const ymd = modalState.ymd;
+    async function saveMemo() {
+      if (!isAuthorized || !db || !activeModalYmd) return;
+      const text = document.getElementById('modalMemoTextarea').value.trim();
+      const ref = doc(db, 'memos', activeModalYmd);
+
       try {
-        const ref = doc(db, 'shiftOverrides', ymd);
-        if (shiftVal === 'BASE') {
+        if (!text) {
           await deleteDoc(ref);
-          showToast('기본 주기로 복원했습니다.');
+          showToast('메모를 비웠습니다.');
         } else {
+          const email = (currentUser?.email || '').toLowerCase();
+          const prof = getMemberProfile(email);
           await setDoc(ref, {
-            shift: shiftVal,
-            updatedBy: currentUser?.email || '',
+            text,
+            updatedBy: prof.label,
+            updatedByEmail: email,
             updatedAt: serverTimestamp()
           });
-          showToast(`${SHIFT_META[shiftVal].label}(으)로 변경되었습니다.`);
+          showToast('메모를 저장했습니다.');
         }
+        closeMemoModal();
       } catch (err) {
-        console.warn('saveShiftOverride error:', err);
-        showToast('저장 실패: Firestore 보안 규칙을 확인해 주세요.');
+        console.warn('saveMemo error:', err);
+        showToast('저장 실패: Firestore 보안 규칙(memos)을 확인해 주세요.');
       }
     }
 
-    async function saveEvent() {
-      if (!isAuthorized || !db || !modalState.ymd) return;
-      const title = document.getElementById('inputEventTitle').value.trim();
-      const authorLabel = document.getElementById('inputEventAuthor').value.trim() || getDefaultAuthorLabel();
-      if (!title) {
-        showToast('일정 제목을 입력해 주세요.');
-        return;
-      }
-      if (currentUser && currentUser.email) writeStorage(`${STORAGE_KEYS.AUTHOR_NAME}_${currentUser.email.toLowerCase()}`, authorLabel);
-
+    async function clearMemo() {
+      if (!isAuthorized || !db || !activeModalYmd) return;
       try {
-        if (modalState.editingEventId) {
-          await updateDoc(doc(db, 'events', modalState.editingEventId), {
-            title,
-            authorLabel,
-            color: modalState.selectedColor,
-            updatedAt: serverTimestamp()
-          });
-          showToast('일정을 수정했습니다.');
-        } else {
-          await addDoc(collection(db, 'events'), {
-            date: modalState.ymd,
-            title,
-            authorLabel,
-            authorEmail: currentUser?.email || '',
-            color: modalState.selectedColor,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-          showToast('일정을 추가했습니다.');
-        }
-        resetEventForm();
+        await deleteDoc(doc(db, 'memos', activeModalYmd));
+        showToast('메모를 삭제했습니다.');
+        closeMemoModal();
       } catch (err) {
-        console.warn('saveEvent error:', err);
-        showToast('일정 저장에 실패했습니다. 보안 규칙을 확인해 주세요.');
-      }
-    }
-
-    async function removeEvent(eventId) {
-      if (!isAuthorized || !db) return;
-      try {
-        await deleteDoc(doc(db, 'events', eventId));
-        if (modalState.editingEventId === eventId) resetEventForm();
-        showToast('일정을 삭제했습니다.');
-      } catch (err) {
-        console.warn('removeEvent error:', err);
-        showToast('일정 삭제에 실패했습니다.');
+        console.warn('clearMemo error:', err);
+        showToast('삭제에 실패했습니다.');
       }
     }
 
     // =========================================================================
-    // 12. .ics 캘린더 내보내기 (교대 + 공유 일정 종일 일정)
-    // =========================================================================
-    function escapeIcsText(text) {
-      return String(text || '')
-        .replace(/\\/g, '\\\\')
-        .replace(/\r?\n/g, '\\n')
-        .replace(/;/g, '\\;')
-        .replace(/,/g, '\\,');
-    }
-    function formatIcsDate(d) {
-      return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
-    }
-
-    function exportIcs() {
-      const months = parseInt(document.getElementById('icsRangeSelect').value, 10) || 6;
-      const start = new Date();
-      start.setHours(0, 0, 0, 0);
-      const end = new Date(start.getFullYear(), start.getMonth() + months, start.getDate());
-      const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-
-      const lines = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Couple Shift Calendar//KO',
-        'CALSCALE:GREGORIAN',
-        'METHOD:PUBLISH',
-        'X-WR-CALNAME:교대근무 달력',
-        'X-WR-TIMEZONE:Asia/Seoul'
-      ];
-
-      for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
-        const info = getEffectiveDay(d);
-        const nextD = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-
-        if (info.showShift) {
-          const meta = SHIFT_META[info.shift];
-          lines.push('BEGIN:VEVENT');
-          lines.push(`UID:shift-${info.ymd}@couple-calendar`);
-          lines.push(`DTSTAMP:${stamp}`);
-          lines.push(`DTSTART;VALUE=DATE:${formatIcsDate(d)}`);
-          lines.push(`DTEND;VALUE=DATE:${formatIcsDate(nextD)}`);
-          lines.push(`SUMMARY:${escapeIcsText(`[${meta.label}] ${meta.desc}`)}`);
-          lines.push('END:VEVENT');
-        }
-
-        info.events.forEach(ev => {
-          lines.push('BEGIN:VEVENT');
-          lines.push(`UID:event-${ev.id}@couple-calendar`);
-          lines.push(`DTSTAMP:${stamp}`);
-          lines.push(`DTSTART;VALUE=DATE:${formatIcsDate(d)}`);
-          lines.push(`DTEND;VALUE=DATE:${formatIcsDate(nextD)}`);
-          lines.push(`SUMMARY:${escapeIcsText(ev.title)}`);
-          lines.push(`DESCRIPTION:${escapeIcsText(`작성: ${ev.authorLabel || '공유'}`)}`);
-          lines.push('END:VEVENT');
-        });
-      }
-
-      lines.push('END:VCALENDAR');
-
-      try {
-        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `couple-calendar-${months}months.ics`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`${months}개월치 일정(.ics)을 내려받았습니다.`);
-      } catch (e) {
-        showToast('다운로드를 지원하지 않는 환경입니다. 브라우저에서 실행해 주세요.');
-      }
-    }
-
-    // =========================================================================
-    // 13. 월 이동 & 스와이프 & 이벤트 바인딩
+    // 9. 월 이동 & 스와이프 & 이벤트 바인딩
     // =========================================================================
     function shiftMonth(delta) {
       viewMonth += delta;
@@ -1343,23 +834,11 @@
       area.addEventListener('touchcancel', finishSwipe, { passive: true });
     }
 
-    function refreshAll() {
+    function init() {
+      applyTheme(readStorage(STORAGE_KEY_THEME) || 'dark');
+      updateAuthUI();
       renderHeader();
       renderCalendar();
-    }
-
-    function init() {
-      applyTheme(readStorage(STORAGE_KEYS.THEME) || 'dark');
-      const toggle = document.getElementById('togglePostFebShift');
-      toggle.checked = showPostFebShift;
-      toggle.addEventListener('change', () => {
-        showPostFebShift = toggle.checked;
-        writeStorage(STORAGE_KEYS.SHOW_POST_FEB, showPostFebShift ? '1' : '0');
-        refreshAll();
-      });
-
-      updateAuthUI();
-      refreshAll();
 
       document.getElementById('btnThemeToggle').addEventListener('click', () => {
         const isDark = document.documentElement.classList.contains('dark');
@@ -1368,9 +847,6 @@
       document.getElementById('btnGoogleLogin').addEventListener('click', handleGoogleLogin);
       document.getElementById('btnLogout').addEventListener('click', handleLogout);
       document.getElementById('btnDeniedLogout').addEventListener('click', handleLogout);
-      document.getElementById('btnScrollExport').addEventListener('click', () => {
-        document.getElementById('exportSection').scrollIntoView({ behavior: 'smooth' });
-      });
       document.getElementById('btnPrevMonth').addEventListener('click', () => shiftMonth(-1));
       document.getElementById('btnNextMonth').addEventListener('click', () => shiftMonth(1));
       document.getElementById('btnToday').addEventListener('click', () => {
@@ -1384,48 +860,16 @@
         const area = document.getElementById('calendarSwipeArea');
         if (area.dataset.swiped === '1') return;
         const btn = e.target.closest('button[data-ymd]');
-        if (btn) openDayModal(btn.dataset.ymd);
+        if (btn) openMemoModal(btn.dataset.ymd);
       });
 
-      document.getElementById('btnCloseModal').addEventListener('click', closeDayModal);
-      document.getElementById('dayModal').addEventListener('click', e => {
-        if (e.target.id === 'dayModal') closeDayModal();
+      document.getElementById('btnCloseModal').addEventListener('click', closeMemoModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeMemoModal);
+      document.getElementById('btnSaveMemo').addEventListener('click', saveMemo);
+      document.getElementById('btnClearMemo').addEventListener('click', clearMemo);
+      document.getElementById('memoModal').addEventListener('click', e => {
+        if (e.target.id === 'memoModal') closeMemoModal();
       });
-
-      document.getElementById('modalShiftOptions').addEventListener('click', e => {
-        const btn = e.target.closest('button[data-shift-opt]');
-        if (btn) saveShiftOverride(btn.dataset.shiftOpt);
-      });
-
-      document.getElementById('modalEventsList').addEventListener('click', e => {
-        const editBtn = e.target.closest('button[data-edit-id]');
-        if (editBtn) {
-          const ev = sharedEvents.find(x => x.id === editBtn.dataset.editId);
-          if (!ev) return;
-          modalState.editingEventId = ev.id;
-          modalState.selectedColor = ev.color || EVENT_COLORS[0].hex;
-          document.getElementById('formModeLabel').textContent = '일정 수정';
-          document.getElementById('btnCancelEditEvent').classList.remove('hidden');
-          document.getElementById('btnSaveEvent').textContent = '수정 내용 저장';
-          document.getElementById('inputEventTitle').value = ev.title || '';
-          document.getElementById('inputEventAuthor').value = ev.authorLabel || getDefaultAuthorLabel();
-          renderColorPicker();
-          return;
-        }
-        const delBtn = e.target.closest('button[data-del-id]');
-        if (delBtn) removeEvent(delBtn.dataset.delId);
-      });
-
-      document.getElementById('colorPickerRow').addEventListener('click', e => {
-        const btn = e.target.closest('button[data-color]');
-        if (!btn) return;
-        modalState.selectedColor = btn.dataset.color;
-        renderColorPicker();
-      });
-
-      document.getElementById('btnCancelEditEvent').addEventListener('click', resetEventForm);
-      document.getElementById('btnSaveEvent').addEventListener('click', saveEvent);
-      document.getElementById('btnExportIcs').addEventListener('click', exportIcs);
 
       setupSwipe();
     }
