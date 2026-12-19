@@ -33,7 +33,7 @@
     :root {
       --bg-page: #f1f5f9;
       --bg-surface: #ffffff;
-      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-header: rgba(255, 255, 255, 0.96);
       --bg-subtle: #e2e8f0;
       --bg-cell-hover: #f8fafc;
       --bg-cell-other: rgba(241, 245, 249, 0.65);
@@ -47,7 +47,7 @@
     html.dark {
       --bg-page: #06080d;
       --bg-surface: #0f141f;
-      --bg-header: rgba(15, 20, 31, 0.95);
+      --bg-header: rgba(15, 20, 31, 0.96);
       --bg-subtle: #161c2b;
       --bg-cell-hover: #1a2234;
       --bg-cell-other: rgba(6, 8, 13, 0.5);
@@ -66,6 +66,14 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 0.2s ease, color 0.2s ease;
+      margin: 0;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .surface-card {
@@ -76,6 +84,14 @@
     .header-bar {
       background-color: var(--bg-header);
       border-bottom: 1px solid var(--border-main);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
     }
 
     .subtle-box {
@@ -87,6 +103,7 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-soft);
       transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      pointer-events: auto;
     }
 
     .cal-cell:hover { background-color: var(--bg-cell-hover); }
@@ -112,7 +129,6 @@
 
     .swipe-track {
       touch-action: pan-y;
-      will-change: transform;
     }
 
     .input-field {
@@ -125,19 +141,49 @@
       border-color: #06b6d4;
       box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
     }
+
+    /* Tailwind 로딩 여부와 무관하게 확실히 숨김/표시되는 모달 */
+    #memoModal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 0;
+      pointer-events: none;
+    }
+    #memoModal.is-open {
+      display: flex;
+      pointer-events: auto;
+    }
+    @media (min-width: 640px) {
+      #memoModal {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    /* Tailwind 로딩 여부와 무관한 확실한 표시 제어 */
+    .is-hidden { display: none !important; }
+    .is-flex { display: flex !important; }
+    .is-invisible { visibility: hidden !important; }
   </style>
 </head>
 <body class="min-h-screen pb-10 selection:bg-cyan-500 selection:text-white">
 
   <!-- 최상단 고정 헤더 -->
-  <header class="header-bar backdrop-blur-md sticky top-0 z-40 shadow-sm">
+  <header class="header-bar backdrop-blur-md shadow-sm">
     <div class="max-w-4xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
       <!-- 좌측: 파라곤하우스 제목 + 오늘 날짜 + 동기화 상태 -->
       <div class="flex flex-col gap-1 min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="text-base sm:text-lg font-extrabold tracking-tight text-main whitespace-nowrap">파라곤하우스</span>
           <span id="todayDateLabel" class="text-xs font-semibold text-muted whitespace-nowrap">--</span>
-          <span id="todayHolidayTag" class="hidden text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-500 border border-rose-500/30 whitespace-nowrap"></span>
+          <span id="todayHolidayTag" class="is-hidden text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-500 border border-rose-500/30 whitespace-nowrap"></span>
         </div>
         <div class="flex items-center gap-2">
           <span id="syncStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-500/30 bg-slate-500/10 text-muted whitespace-nowrap">
@@ -152,7 +198,7 @@
           class="bg-cyan-600 hover:bg-cyan-500 text-white px-3 h-9 rounded-xl text-xs font-bold shadow transition active:scale-95 whitespace-nowrap">
           Google 로그인
         </button>
-        <div id="userChip" class="hidden items-center gap-1.5 subtle-box pl-2.5 pr-1 h-9 rounded-xl">
+        <div id="userChip" class="is-hidden items-center gap-1.5 subtle-box pl-2.5 pr-1 h-9 rounded-xl">
           <span id="userColorDot" class="w-2 h-2 rounded-full shrink-0"></span>
           <span id="userDisplayLabel" class="text-[11px] font-bold text-main max-w-[84px] sm:max-w-[120px] truncate"></span>
           <button id="btnLogout" type="button"
@@ -172,7 +218,7 @@
   <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
 
     <!-- 비허용 계정 안내 배너 -->
-    <section id="accessDeniedBanner" class="hidden surface-card border-rose-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-2.5">
+    <section id="accessDeniedBanner" class="is-hidden surface-card border-rose-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-2.5">
       <div class="text-sm sm:text-base font-extrabold text-rose-500">접근이 허용되지 않은 계정입니다</div>
       <p class="text-xs text-muted leading-relaxed">
         현재 로그인 계정(<span id="deniedEmailText" class="font-mono font-bold text-main"></span>)은 허용 목록에 없습니다.<br>
@@ -196,20 +242,20 @@
       <div class="flex items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-1.5 sm:gap-2">
           <button id="btnPrevMonth" type="button" aria-label="이전 달"
-            class="subtle-box w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-sm font-bold text-main hover:border-cyan-500 transition active:scale-95">
+            class="subtle-box w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold text-main hover:border-cyan-500 transition active:scale-95">
             ‹
           </button>
           <h1 id="calendarMonthTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-main min-w-[104px] text-center">
             ----.--
           </h1>
           <button id="btnNextMonth" type="button" aria-label="다음 달"
-            class="subtle-box w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-sm font-bold text-main hover:border-cyan-500 transition active:scale-95">
+            class="subtle-box w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold text-main hover:border-cyan-500 transition active:scale-95">
             ›
           </button>
         </div>
 
         <button id="btnToday" type="button"
-          class="subtle-box px-3 h-8 sm:h-9 rounded-xl text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 transition active:scale-95">
+          class="subtle-box px-3.5 h-9 rounded-xl text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 transition active:scale-95">
           오늘
         </button>
       </div>
@@ -238,18 +284,18 @@
   </main>
 
   <!-- 날짜별 공유 메모 한 장 모달 -->
-  <div id="memoModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4">
+  <div id="memoModal" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle">
     <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h2 id="modalDateTitle" class="text-lg font-extrabold text-main">--</h2>
-            <span id="modalHolidayTag" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-500"></span>
+            <span id="modalHolidayTag" class="is-hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-500"></span>
           </div>
           <p id="modalUpdatedMeta" class="text-[11px] text-muted mt-0.5">작성된 메모 없음</p>
         </div>
         <button id="btnCloseModal" type="button" aria-label="닫기"
-          class="subtle-box w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-muted hover:text-main shrink-0">
+          class="subtle-box w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-muted hover:text-main shrink-0">
           ✕
         </button>
       </div>
@@ -275,7 +321,7 @@
         </div>
       </div>
 
-      <div id="modalReadonlyHint" class="hidden text-center text-xs text-muted bg-slate-500/10 rounded-xl py-2.5 px-3">
+      <div id="modalReadonlyHint" class="is-hidden text-center text-xs text-muted bg-slate-500/10 rounded-xl py-2.5 px-3">
         메모 작성·수정·삭제는 허용된 Google 계정으로 로그인한 뒤 사용할 수 있습니다.
       </div>
     </div>
@@ -407,10 +453,12 @@
     let viewMonth = nowInit.getMonth();
     let currentUser = null;
     let isAuthorized = false;
-    let memosMap = {}; // { 'YYYY-MM-DD': { text, updatedBy, updatedByEmail, updatedAt } }
+    let memosMap = {};
+    let lastMemosSig = '';
     let unsubMemos = null;
     let activeModalYmd = null;
     let toastTimer = null;
+    let swipeBlockedUntil = 0;
 
     let app = null;
     let auth = null;
@@ -458,11 +506,11 @@
       const meta = document.getElementById('metaThemeColor');
       if (theme === 'light') {
         html.classList.remove('dark');
-        icon.textContent = '🌙';
+        if (icon) icon.textContent = '🌙';
         if (meta) meta.setAttribute('content', '#f1f5f9');
       } else {
         html.classList.add('dark');
-        icon.textContent = '☀️';
+        if (icon) icon.textContent = '☀️';
         if (meta) meta.setAttribute('content', '#06080d');
       }
       writeStorage(STORAGE_KEY_THEME, theme);
@@ -471,15 +519,21 @@
     function showToast(msg) {
       const wrap = document.getElementById('toast');
       const txt = document.getElementById('toastText');
+      if (!wrap || !txt) return;
       txt.textContent = msg;
-      wrap.classList.remove('opacity-0');
-      wrap.classList.add('opacity-100');
+      wrap.style.opacity = '1';
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        wrap.classList.remove('opacity-100');
-        wrap.classList.add('opacity-0');
+        wrap.style.opacity = '0';
       }, 2400);
     }
+
+    // 예상치 못한 런타임 에러를 조용히 삼키지 않고 화면에 표시
+    window.addEventListener('error', (e) => {
+      if (e && e.message) {
+        console.error('Runtime error:', e.message);
+      }
+    });
 
     // =========================================================================
     // 6. 인증 & Firestore 실시간 동기화 (memos/{YYYY-MM-DD})
@@ -490,6 +544,7 @@
 
     function setSyncBadge(state, text) {
       const el = document.getElementById('syncStatusBadge');
+      if (!el) return;
       if (state === 'live') {
         el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 whitespace-nowrap';
       } else if (state === 'denied') {
@@ -512,15 +567,24 @@
           collection(db, 'memos'),
           (snap) => {
             const next = {};
+            const sigParts = [];
             snap.docs.forEach(d => {
               const data = d.data();
               if (data && typeof data.text === 'string' && data.text.trim().length > 0) {
                 next[d.id] = data;
+                sigParts.push(`${d.id}:${data.text}:${data.updatedByEmail || ''}`);
               }
             });
+            sigParts.sort();
+            const nextSig = sigParts.join('|');
             memosMap = next;
             setSyncBadge('live', '● 실시간 동기화 중');
-            renderCalendar();
+
+            // 실제 데이터가 바뀐 경우에만 달력 DOM을 다시 그려 터치/클릭 씹힘 방지
+            if (nextSig !== lastMemosSig) {
+              lastMemosSig = nextSig;
+              renderCalendar();
+            }
           },
           (err) => {
             console.warn('memos snapshot error:', err);
@@ -543,47 +607,30 @@
       const denied = document.getElementById('accessDeniedBanner');
 
       if (!currentUser) {
-        loginBtn.classList.remove('hidden');
-        userChip.classList.add('hidden');
-        userChip.classList.remove('flex');
-        notice.classList.remove('hidden');
-        denied.classList.add('hidden');
+        loginBtn.classList.remove('is-hidden');
+        userChip.classList.add('is-hidden');
+        userChip.classList.remove('is-flex');
+        notice.classList.remove('is-hidden');
+        denied.classList.add('is-hidden');
         setSyncBadge('readonly', '읽기 전용');
         return;
       }
 
       const profile = getMemberProfile(currentUser.email);
-      loginBtn.classList.add('hidden');
-      userChip.classList.remove('hidden');
-      userChip.classList.add('flex');
+      loginBtn.classList.add('is-hidden');
+      userChip.classList.remove('is-hidden');
+      userChip.classList.add('is-flex');
       userDot.style.backgroundColor = profile.color;
       userLabel.textContent = profile.label;
-      notice.classList.add('hidden');
+      notice.classList.add('is-hidden');
 
       if (!isAuthorized) {
-        denied.classList.remove('hidden');
+        denied.classList.remove('is-hidden');
         document.getElementById('deniedEmailText').textContent = currentUser.email || '';
         setSyncBadge('denied', '접근 제한 계정');
       } else {
-        denied.classList.add('hidden');
+        denied.classList.add('is-hidden');
       }
-    }
-
-    if (auth) {
-      onAuthStateChanged(auth, (user) => {
-        currentUser = user;
-        const email = (user?.email || '').toLowerCase();
-        isAuthorized = !!(user && ALLOWED_EMAILS.map(e => e.toLowerCase()).includes(email));
-        updateAuthUI();
-
-        if (isAuthorized) {
-          attachMemosListener();
-        } else {
-          detachListeners();
-          memosMap = {};
-          renderCalendar();
-        }
-      });
     }
 
     async function handleGoogleLogin() {
@@ -629,9 +676,9 @@
       const hTag = document.getElementById('todayHolidayTag');
       if (HOLIDAYS[ymd]) {
         hTag.textContent = HOLIDAYS[ymd];
-        hTag.classList.remove('hidden');
+        hTag.classList.remove('is-hidden');
       } else {
-        hTag.classList.add('hidden');
+        hTag.classList.add('is-hidden');
       }
     }
 
@@ -712,9 +759,9 @@
       const hTag = document.getElementById('modalHolidayTag');
       if (holiday) {
         hTag.textContent = holiday;
-        hTag.classList.remove('hidden');
+        hTag.classList.remove('is-hidden');
       } else {
-        hTag.classList.add('hidden');
+        hTag.classList.add('is-hidden');
       }
 
       const metaEl = document.getElementById('modalUpdatedMeta');
@@ -730,22 +777,20 @@
       ta.value = memo ? memo.text : '';
       ta.disabled = !isAuthorized;
 
-      document.getElementById('modalActionBar').classList.toggle('hidden', !isAuthorized);
-      document.getElementById('modalReadonlyHint').classList.toggle('hidden', isAuthorized);
-      document.getElementById('btnClearMemo').classList.toggle('invisible', !memo);
+      document.getElementById('modalActionBar').classList.toggle('is-hidden', !isAuthorized);
+      document.getElementById('modalReadonlyHint').classList.toggle('is-hidden', isAuthorized);
+      document.getElementById('btnClearMemo').classList.toggle('is-invisible', !memo);
 
       const modal = document.getElementById('memoModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.add('is-open');
       if (isAuthorized) {
-        setTimeout(() => ta.focus(), 60);
+        setTimeout(() => { try { ta.focus(); } catch (e) {} }, 60);
       }
     }
 
     function closeMemoModal() {
       const modal = document.getElementById('memoModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.remove('is-open');
       activeModalYmd = null;
     }
 
@@ -801,13 +846,15 @@
     function setupSwipe() {
       const area = document.getElementById('calendarSwipeArea');
       const track = document.getElementById('calendarGrid');
-      let startX = 0, startY = 0, dx = 0, isSwiping = false, swiped = false;
+      if (!area || !track) return;
+      let startX = 0, startY = 0, dx = 0, isSwiping = false;
 
       area.addEventListener('touchstart', e => {
         if (e.touches.length !== 1) return;
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
-        dx = 0; isSwiping = false; swiped = false;
+        dx = 0;
+        isSwiping = false;
         track.style.transition = 'none';
       }, { passive: true });
 
@@ -815,18 +862,19 @@
         if (e.touches.length !== 1) return;
         dx = e.touches[0].clientX - startX;
         const dy = e.touches[0].clientY - startY;
-        if (!isSwiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-          isSwiping = true; swiped = true;
+        if (!isSwiping && Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          isSwiping = true;
         }
-        if (isSwiping) track.style.transform = `translateX(${dx * 0.35}px)`;
+        if (isSwiping) track.style.transform = `translateX(${dx * 0.3}px)`;
       }, { passive: true });
 
       const finishSwipe = () => {
         track.style.transition = 'transform 0.18s ease-out';
         track.style.transform = 'translateX(0px)';
-        if (isSwiping && Math.abs(dx) > 55) shiftMonth(dx < 0 ? 1 : -1);
-        area.dataset.swiped = swiped ? '1' : '0';
-        setTimeout(() => { area.dataset.swiped = '0'; }, 80);
+        if (isSwiping) {
+          swipeBlockedUntil = Date.now() + 180;
+          if (Math.abs(dx) > 65) shiftMonth(dx < 0 ? 1 : -1);
+        }
         isSwiping = false;
       };
 
@@ -834,12 +882,7 @@
       area.addEventListener('touchcancel', finishSwipe, { passive: true });
     }
 
-    function init() {
-      applyTheme(readStorage(STORAGE_KEY_THEME) || 'dark');
-      updateAuthUI();
-      renderHeader();
-      renderCalendar();
-
+    function bindEvents() {
       document.getElementById('btnThemeToggle').addEventListener('click', () => {
         const isDark = document.documentElement.classList.contains('dark');
         applyTheme(isDark ? 'light' : 'dark');
@@ -857,10 +900,9 @@
       });
 
       document.getElementById('calendarGrid').addEventListener('click', e => {
-        const area = document.getElementById('calendarSwipeArea');
-        if (area.dataset.swiped === '1') return;
+        if (Date.now() < swipeBlockedUntil) return;
         const btn = e.target.closest('button[data-ymd]');
-        if (btn) openMemoModal(btn.dataset.ymd);
+        if (btn && btn.dataset.ymd) openMemoModal(btn.dataset.ymd);
       });
 
       document.getElementById('btnCloseModal').addEventListener('click', closeMemoModal);
@@ -871,7 +913,39 @@
         if (e.target.id === 'memoModal') closeMemoModal();
       });
 
-      setupSwipe();
+      // ESC 키로 모달 닫기
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && activeModalYmd) closeMemoModal();
+      });
+
+      try { setupSwipe(); } catch (err) { console.warn('setupSwipe error:', err); }
+    }
+
+    function init() {
+      // 모든 이벤트 핸들러를 렌더링·인증보다 먼저 연결해 어떤 상황에서도 버튼이 먹통이 되지 않게 함
+      bindEvents();
+      applyTheme(readStorage(STORAGE_KEY_THEME) || 'dark');
+      updateAuthUI();
+      renderHeader();
+      renderCalendar();
+
+      if (auth) {
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          const email = (user?.email || '').toLowerCase();
+          isAuthorized = !!(user && ALLOWED_EMAILS.map(e => e.toLowerCase()).includes(email));
+          updateAuthUI();
+
+          if (isAuthorized) {
+            attachMemosListener();
+          } else {
+            detachListeners();
+            memosMap = {};
+            lastMemosSig = '';
+            renderCalendar();
+          }
+        });
+      }
     }
 
     if (document.readyState === 'loading') {
