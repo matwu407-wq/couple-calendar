@@ -27,7 +27,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --faint: #64748b;
-      --accent: #06b6d4;
+      --accent: #3b82f6;
       --accent-dark: #0891b2;
       --rose: #fb7185;
       --rose-bg: rgba(244, 63, 94, 0.18);
@@ -154,6 +154,17 @@
       border: 1px solid var(--border);
       background: var(--subtle);
       color: var(--muted);
+    }
+
+    .pill.live::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+      margin-right: 5px;
+      vertical-align: middle;
     }
 
     .pill.live {
@@ -513,14 +524,25 @@
     }
 
     .hol-text {
+      display: block;
+      width: 100%;
       font-size: 8.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--rose);
       max-width: 100%;
+      padding: 0 1px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      line-height: 1.15;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .hol-text {
+        font-size: 10px;
+      }
     }
 
     .memo-chip {
@@ -551,6 +573,127 @@
       font-size: 11px;
       color: var(--faint);
       margin: 10px 0 0;
+    }
+
+    /* 하단 공유 코멘트 카드 (우리 메모) */
+    .notes-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notes-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .notes-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .notes-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notes-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .notes-input:focus {
+      border-color: var(--accent);
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .note-body {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .note-author {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .note-text {
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
+    .note-del {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--faint);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .note-del:hover {
+      background: var(--rose-bg);
+      color: var(--rose);
+    }
+
+    .notes-empty {
+      text-align: center;
+      font-size: 12px;
+      color: var(--faint);
+      padding: 10px 4px;
     }
 
     /* 모달 */
@@ -746,7 +889,7 @@
           <span id="userDisplayLabel"></span>
           <button type="button" class="btn-logout" id="btnLogout">로그아웃</button>
         </div>
-        <button type="button" class="btn-icon" id="btnThemeToggle" aria-label="테마 전환" title="다크/라이트 전환">☀️</button>
+        <button type="button" class="btn-icon" id="btnThemeToggle" aria-label="테마 전환"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
       </div>
     </div>
   </header>
@@ -756,24 +899,23 @@
     <section class="card denied-box" id="accessDeniedBanner">
       <div class="denied-title">접근이 허용되지 않은 계정입니다</div>
       <div class="denied-text">
-        현재 계정(<strong id="deniedEmailText"></strong>)은 허용 목록에 없습니다.<br>
-        허용된 Google 계정으로 다시 로그인해 주세요.
+        비허용 계정 (<strong id="deniedEmailText"></strong>)
       </div>
       <button type="button" class="btn-danger" id="btnDeniedLogout">다른 계정으로 로그인</button>
     </section>
 
     <!-- 로그인 전 안내 -->
     <section class="card notice-bar" id="loginNoticeBar">
-      로그인 전에는 <strong>읽기 전용 미리보기</strong>입니다. Google 로그인 후 날짜를 눌러 공유 메모를 작성·수정할 수 있습니다.
+      읽기 전용 · 로그인 후 편집 가능
     </section>
 
     <!-- 월간 공유 달력 -->
     <section class="card cal-card">
       <div class="cal-toolbar">
         <div class="nav-group">
-          <button type="button" class="btn-icon" id="btnPrevMonth" aria-label="이전 달">‹</button>
+          <button type="button" class="btn-icon" id="btnPrevMonth" aria-label="이전 달"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
           <h1 class="month-title" id="calendarMonthTitle">----.--</h1>
-          <button type="button" class="btn-icon" id="btnNextMonth" aria-label="다음 달">›</button>
+          <button type="button" class="btn-icon" id="btnNextMonth" aria-label="다음 달"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
         </div>
         <div class="right-tools">
           <label class="shift-toggle" title="2027년 2월 이후에도 교대 뱃지 표시">
@@ -796,7 +938,24 @@
 
       <div class="cal-grid" id="calendarGrid"></div>
 
-      <p class="cal-hint">날짜를 눌러 공유 메모를 확인·작성하세요. (좌우 스와이프 월 이동)</p>
+      
+    </section>
+
+    <!-- 하단 간단한 공유 코멘트 / 자유 메모 -->
+    <section class="card notes-card" aria-label="우리 메모">
+      <div class="notes-head">
+        <h2 class="notes-title" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>우리 메모</span></h2>
+        <span class="notes-sub" id="notesStatusText">로그인 필요</span>
+      </div>
+
+      <div class="notes-form" id="notesFormBar">
+        <input type="text" class="notes-input" id="sharedNoteInput" maxlength="200" placeholder="메모 입력">
+        <button type="button" class="btn-save" id="btnAddNote" style="height:40px;padding:0 14px;white-space:nowrap;">남기기</button>
+      </div>
+
+      <div class="notes-list" id="sharedNotesList">
+        <div class="notes-empty">메모 없음</div>
+      </div>
     </section>
   </main>
 
@@ -810,12 +969,12 @@
             <span class="pill holiday hide" id="modalHolidayTag"></span>
             <span class="shift-badge hide" id="modalShiftBadge"></span>
           </div>
-          <p class="modal-meta" id="modalUpdatedMeta">작성된 메모 없음</p>
+          <p class="modal-meta" id="modalUpdatedMeta">메모 없음</p>
         </div>
-        <button type="button" class="btn-icon" id="btnCloseModal" aria-label="닫기">✕</button>
+        <button type="button" class="btn-icon" id="btnCloseModal" aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
 
-      <textarea class="memo-input" id="modalMemoTextarea" maxlength="1000" placeholder="이 날짜의 공유 메모를 자유롭게 적어 주세요."></textarea>
+      <textarea class="memo-input" id="modalMemoTextarea" maxlength="1000" placeholder="메모 입력"></textarea>
 
       <div class="modal-actions" id="modalActionBar">
         <button type="button" class="btn-danger" id="btnClearMemo">비우기</button>
@@ -826,7 +985,7 @@
       </div>
 
       <div class="readonly-hint" id="modalReadonlyHint">
-        메모 작성·수정·삭제는 허용된 Google 계정으로 로그인한 뒤 사용할 수 있습니다.
+        로그인 후 편집 가능
       </div>
     </div>
   </div>
@@ -865,42 +1024,45 @@
         // 2025년
         '2025-01-01': '신정',
         '2025-01-28': '설날 연휴', '2025-01-29': '설날', '2025-01-30': '설날 연휴',
-        '2025-03-01': '삼일절', '2025-03-03': '대체공휴일',
+        '2025-03-01': '삼일절', '2025-03-03': '대체공휴일(삼일절)',
         '2025-05-01': '근로자의 날',
         '2025-05-05': '어린이날·부처님오신날', '2025-05-06': '대체공휴일',
         '2025-06-06': '현충일',
         '2025-08-15': '광복절',
         '2025-10-03': '개천절',
-        '2025-10-05': '추석 연휴', '2025-10-06': '추석', '2025-10-07': '추석 연휴', '2025-10-08': '대체공휴일',
+        '2025-10-05': '추석 연휴', '2025-10-06': '추석', '2025-10-07': '추석 연휴', '2025-10-08': '대체공휴일(추석)',
         '2025-10-09': '한글날',
         '2025-12-25': '성탄절',
-        // 2026년
+        // 2026년 (지방선거·제헌절 재지정 반영)
         '2026-01-01': '신정',
         '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
-        '2026-03-01': '삼일절', '2026-03-02': '대체공휴일',
+        '2026-03-01': '삼일절', '2026-03-02': '대체공휴일(삼일절)',
         '2026-05-01': '노동절',
         '2026-05-05': '어린이날',
-        '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일',
+        '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일(부처님오신날)',
+        '2026-06-03': '지방선거',
         '2026-06-06': '현충일',
-        '2026-08-15': '광복절', '2026-08-17': '대체공휴일',
+        '2026-07-17': '제헌절',
+        '2026-08-15': '광복절', '2026-08-17': '대체공휴일(광복절)',
         '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
-        '2026-10-03': '개천절', '2026-10-05': '대체공휴일',
+        '2026-10-03': '개천절', '2026-10-05': '대체공휴일(개천절)',
         '2026-10-09': '한글날',
         '2026-12-25': '성탄절',
-        // 2027년
+        // 2027년 (노동절·제헌절 대체공휴일 반영)
         '2027-01-01': '신정',
-        '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일',
+        '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일(설날)',
         '2027-03-01': '삼일절',
-        '2027-05-01': '노동절',
+        '2027-05-01': '노동절', '2027-05-03': '대체공휴일(노동절)',
         '2027-05-05': '어린이날',
         '2027-05-13': '부처님오신날',
         '2027-06-06': '현충일',
-        '2027-08-15': '광복절', '2027-08-16': '대체공휴일',
+        '2027-07-17': '제헌절', '2027-07-19': '대체공휴일(제헌절)',
+        '2027-08-15': '광복절', '2027-08-16': '대체공휴일(광복절)',
         '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
-        '2027-10-03': '개천절', '2027-10-04': '대체공휴일',
-        '2027-10-09': '한글날', '2027-10-11': '대체공휴일',
-        '2027-12-25': '성탄절', '2027-12-27': '대체공휴일',
-        // 2028년
+        '2027-10-03': '개천절', '2027-10-04': '대체공휴일(개천절)',
+        '2027-10-09': '한글날', '2027-10-11': '대체공휴일(한글날)',
+        '2027-12-25': '성탄절', '2027-12-27': '대체공휴일(성탄절)',
+        // 2028년 (제헌절 반영)
         '2028-01-01': '신정',
         '2028-01-26': '설날 연휴', '2028-01-27': '설날', '2028-01-28': '설날 연휴',
         '2028-03-01': '삼일절',
@@ -909,8 +1071,9 @@
         '2028-05-02': '부처님오신날',
         '2028-05-05': '어린이날',
         '2028-06-06': '현충일',
+        '2028-07-17': '제헌절',
         '2028-08-15': '광복절',
-        '2028-10-02': '추석 연휴', '2028-10-03': '추석·개천절', '2028-10-04': '추석 연휴', '2028-10-05': '대체공휴일',
+        '2028-10-02': '추석 연휴', '2028-10-03': '추석·개천절', '2028-10-04': '추석 연휴', '2028-10-05': '대체공휴일(개천절)',
         '2028-10-09': '한글날',
         '2028-12-25': '성탄절'
       };
@@ -931,12 +1094,16 @@
         activeYmd: null,
         auth: null,
         db: null,
+        notesList: [],
         unsubMemos: null,
         unsubEvents: null,
+        unsubNotes: null,
         lastSig: '',
         lastEventsSig: '',
+        lastNotesSig: '',
         memosErr: null,
         eventsErr: null,
+        notesErr: null,
         memosLoaded: false,
         eventsLoaded: false,
         memosCount: 0,
@@ -987,6 +1154,7 @@
       function updateSyncBadge() {
         if (!state.currentUser) {
           setSync('readonly', '읽기 전용');
+          renderNotes();
           return;
         }
         if (!state.isAuthorized) {
@@ -1001,10 +1169,10 @@
           return;
         }
         if (!state.memosLoaded && !state.eventsLoaded) {
-          setSync('live', '동기화 연결 중...');
+          setSync('live', '연결 중');
           return;
         }
-        setSync('live', '● 실시간 동기화 중 (일정 ' + state.eventsCount + '건)');
+        setSync('live', '동기화 중 · 일정 ' + state.eventsCount + '건)');
       }
       function getShiftCode(date) {
         var targetUtc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
@@ -1062,7 +1230,7 @@
       function applyTheme(theme) {
         var t = theme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', t);
-        $('btnThemeToggle').textContent = t === 'light' ? '🌙' : '☀️';
+        $('btnThemeToggle').innerHTML = t === 'light' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
         var meta = $('metaThemeColor');
         if (meta) meta.setAttribute('content', t === 'light' ? '#f1f5f9' : '#06080d');
         writeStore(THEME_KEY, t);
@@ -1103,6 +1271,7 @@
         } else {
           denied.classList.remove('show');
         }
+        renderNotes();
       }
 
       function renderHeader() {
@@ -1155,7 +1324,13 @@
           var ymd = toYmd(d);
           var dow = d.getDay();
           var hol = HOLIDAYS[ymd] || '';
-          var shortHol = hol ? hol.replace(' 연휴', '') : '';
+          var shortHol = '';
+          if (hol) {
+            if (hol.indexOf('대체공휴일') === 0) shortHol = '대체공휴일';
+            else if (hol === '국회의원 선거') shortHol = '총선';
+            else if (hol === '어린이날·부처님오신날') shortHol = '어린이날';
+            else shortHol = hol.replace(' 연휴', '');
+          }
           var memo = getDisplayMemo(ymd);
           var prof = memo ? { color: memo.color, label: memo.updatedBy } : null;
           var numCls = 'day-num' + ((dow === 0 || hol) ? ' sun' : (dow === 6 ? ' sat' : ''));
@@ -1173,7 +1348,7 @@
                 (memo ? '<span class="dot" style="background:' + esc(prof.color) + '"></span>' : '') +
               '</div>' +
               shiftHtml +
-              (shortHol ? '<span class="hol-text">' + esc(shortHol) + '</span>' : '') +
+              (shortHol ? '<span class="hol-text" title="' + esc(hol) + '">' + esc(shortHol) + '</span>' : '') +
               (memo ? '<div class="memo-chip" style="background:' + esc(prof.color) + '28;border-left:2.5px solid ' + esc(prof.color) + ';">' + esc(memo.text) + '</div>' : '') +
             '</button>'
           );
@@ -1211,7 +1386,7 @@
           var prefix = memo.source === 'events' ? '기존 일정 · 마지막 작성: ' : '마지막 수정: ';
           $('modalUpdatedMeta').textContent = prefix + memo.updatedBy + (ts ? ' · ' + ts : '');
         } else {
-          $('modalUpdatedMeta').textContent = '작성된 메모 없음';
+          $('modalUpdatedMeta').textContent = '메모 없음';
         }
 
         var ta = $('modalMemoTextarea');
@@ -1228,6 +1403,103 @@
       function closeModal() {
         $('memoModal').classList.remove('open');
         state.activeYmd = null;
+      }
+
+      function renderNotes() {
+        var listEl = $('sharedNotesList');
+        var inputEl = $('sharedNoteInput');
+        var btnEl = $('btnAddNote');
+        var statusEl = $('notesStatusText');
+        if (!listEl || !inputEl || !btnEl || !statusEl) return;
+
+        inputEl.disabled = !state.isAuthorized;
+        btnEl.disabled = !state.isAuthorized;
+        btnEl.style.opacity = state.isAuthorized ? '1' : '0.45';
+
+        if (!state.currentUser) {
+          statusEl.textContent = '로그인 필요';
+          listEl.innerHTML = '<div class="notes-empty">로그인 후 표시</div>';
+          return;
+        }
+        if (!state.isAuthorized) {
+          statusEl.textContent = '접근 제한 계정';
+          listEl.innerHTML = '<div class="notes-empty">접근 제한</div>';
+          return;
+        }
+        if (state.notesErr) {
+          statusEl.textContent = '오류: ' + state.notesErr;
+          statusEl.style.color = 'var(--rose)';
+          listEl.innerHTML = '<div class="notes-empty">불러오기 실패 (' + esc(state.notesErr) + ')</div>';
+          return;
+        }
+
+        statusEl.style.color = '';
+        statusEl.textContent = state.notesList.length > 0 ? (state.notesList.length + '건') : '공유 중';
+
+        if (state.notesList.length === 0) {
+          listEl.innerHTML = '<div class="notes-empty">메모 없음</div>';
+          return;
+        }
+
+        var parts = [];
+        var maxShow = Math.min(state.notesList.length, 20);
+        for (var i = 0; i < maxShow; i++) {
+          var n = state.notesList[i];
+          var prof = getProfile(n.authorEmail);
+          var color = n.color || prof.color;
+          var label = n.authorLabel || prof.label;
+          var ts = fmtTs(n.createdAt);
+          parts.push(
+            '<div class="note-item" style="border-left:3px solid ' + esc(color) + ';">' +
+              '<div class="note-body">' +
+                '<div class="note-meta">' +
+                  '<span class="dot" style="background:' + esc(color) + ';width:7px;height:7px;"></span>' +
+                  '<span class="note-author">' + esc(label) + '</span>' +
+                  (ts ? '<span>' + esc(ts) + '</span>' : '') +
+                '</div>' +
+                '<div class="note-text">' + esc(n.text) + '</div>' +
+              '</div>' +
+              '<button type="button" class="note-del" data-note-id="' + esc(n.id) + '" aria-label="메모 삭제" title="삭제"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>' +
+            '</div>'
+          );
+        }
+        listEl.innerHTML = parts.join('');
+      }
+
+      function addSharedNote() {
+        if (!state.isAuthorized || !state.db) {
+          showToast('Google 로그인 후 남길 수 있습니다.');
+          return;
+        }
+        var inputEl = $('sharedNoteInput');
+        var text = (inputEl.value || '').trim();
+        if (!text) return;
+
+        var email = String(state.currentUser.email || '').toLowerCase();
+        var prof = getProfile(email);
+        state.db.collection('notes').add({
+          text: text,
+          authorEmail: email,
+          authorLabel: prof.label,
+          color: prof.color,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(function () {
+          inputEl.value = '';
+          showToast('저장됨');
+        }).catch(function (err) {
+          var code = (err && err.code) ? String(err.code) : 'unknown';
+          showToast('메모 저장 실패: ' + code);
+        });
+      }
+
+      function deleteSharedNote(id) {
+        if (!state.isAuthorized || !state.db || !id) return;
+        state.db.collection('notes').doc(id).delete().then(function () {
+          showToast('삭제됨');
+        }).catch(function (err) {
+          var code = (err && err.code) ? String(err.code) : 'unknown';
+          showToast('메모 삭제 실패: ' + code);
+        });
       }
 
       function shiftMonth(delta) {
@@ -1249,7 +1521,7 @@
         if (!text) {
           if (state.memosMap[ymd]) {
             ref.delete().then(function () {
-              showToast('메모를 비웠습니다.');
+              showToast('비움');
               closeModal();
             }).catch(function () {
               showToast('삭제 실패: Firestore 보안 규칙을 확인해 주세요.');
@@ -1269,7 +1541,7 @@
           updatedByEmail: email,
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }).then(function () {
-          showToast('메모를 저장했습니다.');
+          showToast('저장됨');
           closeModal();
         }).catch(function () {
           showToast('저장 실패: Firestore 보안 규칙(memos)을 확인해 주세요.');
@@ -1307,7 +1579,7 @@
       function handleLogout() {
         if (!state.auth) return;
         state.auth.signOut().then(function () {
-          showToast('로그아웃되었습니다.');
+          showToast('로그아웃');
         }).catch(function () {});
       }
 
@@ -1363,6 +1635,24 @@
         if (e.key === 'Escape' && state.activeYmd) closeModal();
       });
 
+      $('btnAddNote').addEventListener('click', addSharedNote);
+      $('sharedNoteInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          addSharedNote();
+        }
+      });
+      $('sharedNotesList').addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t !== this) {
+          if (t.getAttribute && t.getAttribute('data-note-id')) {
+            deleteSharedNote(t.getAttribute('data-note-id'));
+            return;
+          }
+          t = t.parentNode;
+        }
+      });
+
       // 좌우 스와이프 월 이동 (70px 이상만 이동)
       (function () {
         var grid = $('calendarGrid');
@@ -1411,6 +1701,10 @@
             if (state.unsubEvents) {
               state.unsubEvents();
               state.unsubEvents = null;
+            }
+            if (state.unsubNotes) {
+              state.unsubNotes();
+              state.unsubNotes = null;
             }
 
             if (state.isAuthorized) {
@@ -1511,19 +1805,65 @@
                   showToast('events 동기화 오류: ' + code);
                 }
               );
+
+              state.notesErr = null;
+              state.unsubNotes = state.db.collection('notes').onSnapshot(
+                function (snap) {
+                  var list = [];
+                  var sigs = [];
+                  snap.forEach(function (doc) {
+                    var data = doc.data();
+                    if (!data) return;
+                    var text = (data.text === undefined || data.text === null) ? '' : String(data.text).trim();
+                    if (!text) return;
+                    list.push({
+                      id: doc.id,
+                      text: text,
+                      authorEmail: data.authorEmail || '',
+                      authorLabel: data.authorLabel || '',
+                      color: data.color || '',
+                      createdAt: data.createdAt || null
+                    });
+                    var sec = (data.createdAt && data.createdAt.seconds) || 0;
+                    sigs.push(doc.id + ':' + text + ':' + sec);
+                  });
+                  list.sort(function (a, b) {
+                    var sa = (a.createdAt && a.createdAt.seconds) || 0;
+                    var sb = (b.createdAt && b.createdAt.seconds) || 0;
+                    return sb - sa;
+                  });
+                  sigs.sort();
+                  var sig = sigs.join('|');
+                  state.notesList = list;
+                  state.notesErr = null;
+                  if (sig !== state.lastNotesSig) {
+                    state.lastNotesSig = sig;
+                    renderNotes();
+                  }
+                },
+                function (err) {
+                  var code = (err && err.code) ? String(err.code) : 'unknown';
+                  state.notesErr = code;
+                  renderNotes();
+                }
+              );
             } else {
               state.memosMap = {};
               state.eventsByDate = {};
+              state.notesList = [];
               state.lastSig = '';
               state.lastEventsSig = '';
+              state.lastNotesSig = '';
               state.memosErr = null;
               state.eventsErr = null;
+              state.notesErr = null;
               state.memosLoaded = false;
               state.eventsLoaded = false;
               state.memosCount = 0;
               state.eventsCount = 0;
               updateSyncBadge();
               renderCalendar();
+              renderNotes();
             }
           });
         }
