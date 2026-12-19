@@ -935,6 +935,12 @@
         unsubEvents: null,
         lastSig: '',
         lastEventsSig: '',
+        memosErr: null,
+        eventsErr: null,
+        memosLoaded: false,
+        eventsLoaded: false,
+        memosCount: 0,
+        eventsCount: 0,
         toastTimer: null
       };
 
@@ -965,6 +971,40 @@
         var d = (typeof ts.toDate === 'function') ? ts.toDate() : (ts instanceof Date ? ts : null);
         if (!d) return '';
         return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      }
+      function normalizeDateKey(raw) {
+        if (!raw) return '';
+        if (typeof raw.toDate === 'function') {
+          var td = raw.toDate();
+          if (td && !isNaN(td.getTime())) return toYmd(td);
+        }
+        if (raw instanceof Date && !isNaN(raw.getTime())) return toYmd(raw);
+        var s = String(raw).trim();
+        var m = s.match(/^(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+        if (m) return m[1] + '-' + pad2(Number(m[2])) + '-' + pad2(Number(m[3]));
+        return s.slice(0, 10);
+      }
+      function updateSyncBadge() {
+        if (!state.currentUser) {
+          setSync('readonly', '읽기 전용');
+          return;
+        }
+        if (!state.isAuthorized) {
+          setSync('error', '접근 제한 계정');
+          return;
+        }
+        if (state.eventsErr || state.memosErr) {
+          var errs = [];
+          if (state.memosErr) errs.push('memos:' + state.memosErr);
+          if (state.eventsErr) errs.push('events:' + state.eventsErr);
+          setSync('error', '동기화 오류: ' + errs.join(' / '));
+          return;
+        }
+        if (!state.memosLoaded && !state.eventsLoaded) {
+          setSync('live', '동기화 연결 중...');
+          return;
+        }
+        setSync('live', '● 실시간 동기화 중 (일정 ' + state.eventsCount + '건)');
       }
       function getShiftCode(date) {
         var targetUtc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
@@ -1374,31 +1414,48 @@
             }
 
             if (state.isAuthorized) {
-              setSync('live', '동기화 연결 중...');
+              state.memosErr = null;
+              state.eventsErr = null;
+              state.memosLoaded = false;
+              state.eventsLoaded = false;
+              state.memosCount = 0;
+              state.eventsCount = 0;
+              updateSyncBadge();
+
               state.unsubMemos = state.db.collection('memos').onSnapshot(
                 function (snap) {
                   var next = {};
                   var sigs = [];
+                  var count = 0;
                   snap.forEach(function (doc) {
                     var data = doc.data();
                     if (data && typeof data.text === 'string' && data.text.trim().length > 0) {
-                      next[doc.id] = data;
-                      sigs.push(doc.id + ':' + data.text + ':' + (data.updatedByEmail || ''));
+                      var key = normalizeDateKey(doc.id);
+                      if (!key) return;
+                      next[key] = data;
+                      count++;
+                      sigs.push(key + ':' + data.text + ':' + (data.updatedByEmail || ''));
                     }
                   });
                   sigs.sort();
                   var sig = sigs.join('|');
                   state.memosMap = next;
-                  setSync('live', '● 실시간 동기화 중');
+                  state.memosCount = count;
+                  state.memosErr = null;
+                  state.memosLoaded = true;
+                  updateSyncBadge();
                   if (sig !== state.lastSig) {
                     state.lastSig = sig;
                     renderCalendar();
                     if (state.activeYmd) openModal(state.activeYmd);
                   }
                 },
-                function () {
-                  setSync('error', '권한/네트워크 확인 필요');
-                  showToast('Firestore 보안 규칙(memos)을 확인해 주세요.');
+                function (err) {
+                  var code = (err && err.code) ? String(err.code) : 'unknown';
+                  state.memosErr = code;
+                  state.memosLoaded = true;
+                  updateSyncBadge();
+                  showToast('memos 동기화 오류: ' + code);
                 }
               );
 
@@ -1406,12 +1463,24 @@
                 function (snap) {
                   var grouped = {};
                   var sigs = [];
+                  var count = 0;
                   snap.forEach(function (doc) {
                     var data = doc.data();
-                    if (data && data.date && data.title) {
-                      if (!grouped[data.date]) grouped[data.date] = [];
-                      grouped[data.date].push(data);
-                      sigs.push(doc.id + ':' + data.date + ':' + data.title + ':' + (data.authorEmail || ''));
+                    if (!data) return;
+                    var dateKey = normalizeDateKey(data.date);
+                    var titleText = (data.title === undefined || data.title === null) ? '' : String(data.title).trim();
+                    if (dateKey && titleText) {
+                      if (!grouped[dateKey]) grouped[dateKey] = [];
+                      grouped[dateKey].push({
+                        title: titleText,
+                        authorEmail: data.authorEmail || '',
+                        authorLabel: data.authorLabel || '',
+                        color: data.color || '',
+                        createdAt: data.createdAt || null,
+                        updatedAt: data.updatedAt || null
+                      });
+                      count++;
+                      sigs.push(doc.id + ':' + dateKey + ':' + titleText + ':' + (data.authorEmail || ''));
                     }
                   });
                   Object.keys(grouped).forEach(function (k) {
@@ -1424,14 +1493,22 @@
                   sigs.sort();
                   var sig = sigs.join('|');
                   state.eventsByDate = grouped;
-                  setSync('live', '● 실시간 동기화 중');
+                  state.eventsCount = count;
+                  state.eventsErr = null;
+                  state.eventsLoaded = true;
+                  updateSyncBadge();
                   if (sig !== state.lastEventsSig) {
                     state.lastEventsSig = sig;
                     renderCalendar();
+                    if (state.activeYmd) openModal(state.activeYmd);
                   }
                 },
-                function () {
-                  // events 읽기 권한이 없더라도 memos는 정상 동작
+                function (err) {
+                  var code = (err && err.code) ? String(err.code) : 'unknown';
+                  state.eventsErr = code;
+                  state.eventsLoaded = true;
+                  updateSyncBadge();
+                  showToast('events 동기화 오류: ' + code);
                 }
               );
             } else {
@@ -1439,6 +1516,13 @@
               state.eventsByDate = {};
               state.lastSig = '';
               state.lastEventsSig = '';
+              state.memosErr = null;
+              state.eventsErr = null;
+              state.memosLoaded = false;
+              state.eventsLoaded = false;
+              state.memosCount = 0;
+              state.eventsCount = 0;
+              updateSyncBadge();
               renderCalendar();
             }
           });
