@@ -927,11 +927,14 @@
         currentUser: null,
         isAuthorized: false,
         memosMap: {},
+        eventsByDate: {},
         activeYmd: null,
         auth: null,
         db: null,
         unsubMemos: null,
+        unsubEvents: null,
         lastSig: '',
+        lastEventsSig: '',
         toastTimer: null
       };
 
@@ -971,6 +974,40 @@
       }
       function shouldShowShift(ymd) {
         return ymd <= SHIFT_CUTOFF_YMD || state.showPostFebShift;
+      }
+      function getDisplayMemo(ymd) {
+        var memo = state.memosMap[ymd] || null;
+        if (memo && typeof memo.text === 'string' && memo.text.trim().length > 0) {
+          var mp = getProfile(memo.updatedByEmail);
+          return {
+            text: memo.text,
+            updatedBy: memo.updatedBy || mp.label,
+            updatedByEmail: memo.updatedByEmail || '',
+            updatedAt: memo.updatedAt || null,
+            color: mp.color,
+            source: 'memo'
+          };
+        }
+        var evList = state.eventsByDate[ymd];
+        if (evList && evList.length > 0) {
+          var titles = [];
+          for (var i = 0; i < evList.length; i++) {
+            if (evList[i].title) titles.push(String(evList[i].title).trim());
+          }
+          if (titles.length > 0) {
+            var last = evList[evList.length - 1];
+            var ep = getProfile(last.authorEmail);
+            return {
+              text: titles.join('\n'),
+              updatedBy: last.authorLabel || ep.label,
+              updatedByEmail: last.authorEmail || '',
+              updatedAt: last.updatedAt || last.createdAt || null,
+              color: last.color || ep.color,
+              source: 'events'
+            };
+          }
+        }
+        return null;
       }
 
       function showToast(msg) {
@@ -1079,8 +1116,8 @@
           var dow = d.getDay();
           var hol = HOLIDAYS[ymd] || '';
           var shortHol = hol ? hol.replace(' 연휴', '') : '';
-          var memo = state.memosMap[ymd] || null;
-          var prof = memo ? getProfile(memo.updatedByEmail) : null;
+          var memo = getDisplayMemo(ymd);
+          var prof = memo ? { color: memo.color, label: memo.updatedBy } : null;
           var numCls = 'day-num' + ((dow === 0 || hol) ? ' sun' : (dow === 6 ? ' sat' : ''));
           var label = (d.getDate() === 1 && !inMonth) ? ((d.getMonth() + 1) + '.1') : String(d.getDate());
           var shiftHtml = '';
@@ -1107,7 +1144,8 @@
       function openModal(ymd) {
         state.activeYmd = ymd;
         var d = parseYmd(ymd);
-        var memo = state.memosMap[ymd] || null;
+        var memo = getDisplayMemo(ymd);
+        var hasMemoDoc = !!(state.memosMap[ymd] && state.memosMap[ymd].text && state.memosMap[ymd].text.trim().length > 0);
         var hol = HOLIDAYS[ymd] || '';
 
         $('modalDateTitle').textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW_KO[d.getDay()] + ')';
@@ -1129,9 +1167,9 @@
         }
 
         if (memo) {
-          var prof = getProfile(memo.updatedByEmail);
           var ts = fmtTs(memo.updatedAt);
-          $('modalUpdatedMeta').textContent = '마지막 수정: ' + (memo.updatedBy || prof.label) + (ts ? ' · ' + ts : '');
+          var prefix = memo.source === 'events' ? '기존 일정 · 마지막 작성: ' : '마지막 수정: ';
+          $('modalUpdatedMeta').textContent = prefix + memo.updatedBy + (ts ? ' · ' + ts : '');
         } else {
           $('modalUpdatedMeta').textContent = '작성된 메모 없음';
         }
@@ -1142,7 +1180,7 @@
 
         $('modalActionBar').classList.toggle('hide', !state.isAuthorized);
         $('modalReadonlyHint').classList.toggle('show', !state.isAuthorized);
-        $('btnClearMemo').style.visibility = memo ? 'visible' : 'hidden';
+        $('btnClearMemo').style.visibility = hasMemoDoc ? 'visible' : 'hidden';
 
         $('memoModal').classList.add('open');
       }
@@ -1169,12 +1207,17 @@
         var ref = state.db.collection('memos').doc(ymd);
 
         if (!text) {
-          ref.delete().then(function () {
-            showToast('메모를 비웠습니다.');
+          if (state.memosMap[ymd]) {
+            ref.delete().then(function () {
+              showToast('메모를 비웠습니다.');
+              closeModal();
+            }).catch(function () {
+              showToast('삭제 실패: Firestore 보안 규칙을 확인해 주세요.');
+            });
+          } else {
+            showToast('기존 일정은 그대로 보존됩니다.');
             closeModal();
-          }).catch(function () {
-            showToast('삭제 실패: Firestore 보안 규칙을 확인해 주세요.');
-          });
+          }
           return;
         }
 
@@ -1325,6 +1368,10 @@
               state.unsubMemos();
               state.unsubMemos = null;
             }
+            if (state.unsubEvents) {
+              state.unsubEvents();
+              state.unsubEvents = null;
+            }
 
             if (state.isAuthorized) {
               setSync('live', '동기화 연결 중...');
@@ -1346,6 +1393,7 @@
                   if (sig !== state.lastSig) {
                     state.lastSig = sig;
                     renderCalendar();
+                    if (state.activeYmd) openModal(state.activeYmd);
                   }
                 },
                 function () {
@@ -1353,9 +1401,44 @@
                   showToast('Firestore 보안 규칙(memos)을 확인해 주세요.');
                 }
               );
+
+              state.unsubEvents = state.db.collection('events').onSnapshot(
+                function (snap) {
+                  var grouped = {};
+                  var sigs = [];
+                  snap.forEach(function (doc) {
+                    var data = doc.data();
+                    if (data && data.date && data.title) {
+                      if (!grouped[data.date]) grouped[data.date] = [];
+                      grouped[data.date].push(data);
+                      sigs.push(doc.id + ':' + data.date + ':' + data.title + ':' + (data.authorEmail || ''));
+                    }
+                  });
+                  Object.keys(grouped).forEach(function (k) {
+                    grouped[k].sort(function (a, b) {
+                      var sa = (a.createdAt && a.createdAt.seconds) || 0;
+                      var sb = (b.createdAt && b.createdAt.seconds) || 0;
+                      return sa - sb;
+                    });
+                  });
+                  sigs.sort();
+                  var sig = sigs.join('|');
+                  state.eventsByDate = grouped;
+                  setSync('live', '● 실시간 동기화 중');
+                  if (sig !== state.lastEventsSig) {
+                    state.lastEventsSig = sig;
+                    renderCalendar();
+                  }
+                },
+                function () {
+                  // events 읽기 권한이 없더라도 memos는 정상 동작
+                }
+              );
             } else {
               state.memosMap = {};
+              state.eventsByDate = {};
               state.lastSig = '';
+              state.lastEventsSig = '';
               renderCalendar();
             }
           });
