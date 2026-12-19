@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -14,112 +14,524 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2306080d'/%3E%3Crect x='56' y='56' width='400' height='400' rx='80' fill='%2306b6d4'/%3E%3Ctext x='256' y='310' font-size='180' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23ffffff'%3EPH%3C/text%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2306080d'/%3E%3Crect x='56' y='56' width='400' height='400' rx='80' fill='%2306b6d4'/%3E%3Ctext x='256' y='310' font-size='180' font-weight='900' font-family='sans-serif' text-anchor='middle' fill='%23ffffff'%3EPH%3C/text%3E%3C/svg%3E">
 
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', '"Pretendard"', '"Segoe UI"', 'Roboto', 'sans-serif']
-            }
-          }
-        }
-      };
-    }
-  </script>
   <style>
     :root {
-      --bg-page: #f1f5f9;
-      --bg-surface: #ffffff;
-      --bg-header: rgba(255, 255, 255, 0.96);
-      --bg-subtle: #e2e8f0;
-      --bg-cell-hover: #f8fafc;
-      --bg-cell-other: rgba(241, 245, 249, 0.65);
-      --border-main: #cbd5e1;
-      --border-soft: #e2e8f0;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-faint: #94a3b8;
-    }
-
-    html.dark {
-      --bg-page: #06080d;
-      --bg-surface: #0f141f;
-      --bg-header: rgba(15, 20, 31, 0.96);
-      --bg-subtle: #161c2b;
-      --bg-cell-hover: #1a2234;
-      --bg-cell-other: rgba(6, 8, 13, 0.5);
-      --border-main: #232b3e;
+      --bg: #06080d;
+      --surface: #0f141f;
+      --header: #0f141f;
+      --subtle: #161c2b;
+      --hover: #1e293b;
+      --other: #090d16;
+      --border: #232b3e;
       --border-soft: #1a2234;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-faint: #475569;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --faint: #64748b;
+      --accent: #06b6d4;
+      --accent-dark: #0891b2;
+      --rose: #fb7185;
+      --rose-bg: rgba(244, 63, 94, 0.18);
+      --blue: #60a5fa;
+      --green: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --mid-bg: #334155;
+      --mid-border: #475569;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --header: #ffffff;
+      --subtle: #e2e8f0;
+      --hover: #f8fafc;
+      --other: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --faint: #94a3b8;
+      --accent: #0891b2;
+      --accent-dark: #0e7490;
+      --rose: #e11d48;
+      --rose-bg: rgba(244, 63, 94, 0.13);
+      --blue: #2563eb;
+      --green: #059669;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --amber: #b45309;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --mid-bg: #1e293b;
+      --mid-border: #334155;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
 
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    html, body {
       margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
     }
 
     button {
+      font-family: inherit;
       cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
       touch-action: manipulation;
-      -webkit-user-select: none;
-      user-select: none;
     }
 
-    .surface-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-main);
+    button:active {
+      transform: scale(0.96);
     }
 
-    .header-bar {
-      background-color: var(--bg-header);
-      border-bottom: 1px solid var(--border-main);
+    /* 상단 헤더 */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
+      background: var(--header);
+      border-bottom: 1px solid var(--border);
     }
 
-    main {
-      position: relative;
-      z-index: 1;
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .subtle-box {
-      background-color: var(--bg-subtle);
+    .brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .today-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+    }
+
+    .pill.live {
+      color: var(--green);
+      background: var(--green-bg);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .pill.error {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .pill.holiday {
+      color: var(--rose);
+      background: var(--rose-bg);
+      border-color: rgba(244, 63, 94, 0.32);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 6px 0 10px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .user-chip.show {
+      display: inline-flex;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .btn-logout {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose);
+      padding: 5px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .btn-logout:hover {
+      background: var(--rose-bg);
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .notice-bar {
+      padding: 11px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .notice-bar strong {
+      color: var(--text);
+    }
+
+    .denied-box {
+      display: none;
+      padding: 16px;
+      text-align: center;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .denied-box.show {
+      display: block;
+    }
+
+    .denied-title {
+      color: var(--rose);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .denied-text {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    /* 달력 카드 */
+    .cal-card {
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .cal-card {
+        padding: 18px;
+      }
+    }
+
+    .cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .right-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      min-width: 96px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+
+    .shift-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .shift-toggle input {
+      accent-color: var(--accent);
+      margin: 0;
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .btn-today {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .dow-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .dow-sun { color: var(--rose); }
+    .dow-sat { color: var(--blue); }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cell {
+      background: var(--surface);
       border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      min-height: 78px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      text-align: center;
+      overflow: hidden;
+      width: 100%;
     }
 
-    .cal-cell {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-soft);
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
-      pointer-events: auto;
+    @media (min-width: 640px) {
+      .cell {
+        min-height: 96px;
+        padding: 7px 6px;
+        gap: 4px;
+      }
     }
 
-    .cal-cell:hover { background-color: var(--bg-cell-hover); }
-    .cal-cell:active { transform: scale(0.97); }
-    .cal-cell-other { background-color: var(--bg-cell-other); opacity: 0.42; }
-
-    .cal-cell-today {
-      border: 2px solid #06b6d4 !important;
-      box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.25), 0 0 14px rgba(6, 182, 212, 0.18);
+    .cell:hover {
+      background: var(--hover);
     }
 
-    .text-main { color: var(--text-main); }
-    .text-muted { color: var(--text-muted); }
-    .text-faint { color: var(--text-faint); }
+    .cell.other {
+      background: var(--other);
+      opacity: 0.45;
+    }
 
-    .memo-preview {
+    .cell.today {
+      border: 2px solid var(--accent);
+    }
+
+    .cell-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      padding: 0 2px;
+      line-height: 1;
+    }
+
+    .day-num {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .day-num.sun { color: var(--rose); }
+    .day-num.sat { color: var(--blue); }
+
+    /* 교대근무 뱃지 */
+    .shift-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1.1;
+      padding: 3px 6px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .shift-badge {
+        font-size: 10px;
+        padding: 3px 8px;
+      }
+    }
+
+    .shift-DAY {
+      background: #eab308;
+      color: #111827;
+      border: 1px solid rgba(245, 158, 11, 0.7);
+    }
+
+    .shift-SB {
+      background: #22c55e;
+      color: #052e16;
+      border: 1px solid rgba(34, 197, 94, 0.75);
+    }
+
+    .shift-MID {
+      background: var(--mid-bg);
+      color: #f8fafc;
+      border: 1px solid var(--mid-border);
+    }
+
+    .shift-MIDSWI {
+      background: #06b6d4;
+      color: #042f2e;
+      border: 1px solid rgba(6, 182, 212, 0.75);
+    }
+
+    .shift-SWI {
+      background: #3b82f6;
+      color: #eff6ff;
+      border: 1px solid rgba(59, 130, 246, 0.75);
+    }
+
+    .shift-BRA {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    .hol-text {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--rose);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+
+    .memo-chip {
+      width: 100%;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.25;
+      padding: 2.5px 4px;
+      border-radius: 6px;
+      color: var(--text);
+      text-align: left;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -127,832 +539,831 @@
       word-break: break-word;
     }
 
-    .swipe-track {
-      touch-action: pan-y;
+    @media (min-width: 640px) {
+      .memo-chip {
+        font-size: 10px;
+        padding: 3px 5px;
+      }
     }
 
-    .input-field {
-      background-color: var(--bg-page);
-      border: 1px solid var(--border-main);
-      color: var(--text-main);
-    }
-    .input-field:focus {
-      outline: none;
-      border-color: #06b6d4;
-      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+    .cal-hint {
+      text-align: center;
+      font-size: 11px;
+      color: var(--faint);
+      margin: 10px 0 0;
     }
 
-    /* Tailwind 로딩 여부와 무관하게 확실히 숨김/표시되는 모달 */
-    #memoModal {
+    /* 모달 */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: flex-end;
       justify-content: center;
-      background-color: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
       padding: 0;
-      pointer-events: none;
     }
-    #memoModal.is-open {
+
+    .modal-backdrop.open {
       display: flex;
-      pointer-events: auto;
     }
+
     @media (min-width: 640px) {
-      #memoModal {
+      .modal-backdrop {
         align-items: center;
         padding: 16px;
       }
     }
 
-    /* Tailwind 로딩 여부와 무관한 확실한 표시 제어 */
-    .is-hidden { display: none !important; }
-    .is-flex { display: flex !important; }
-    .is-invisible { visibility: hidden !important; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet {
+        border-radius: 18px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-meta {
+      margin: 4px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .memo-input {
+      width: 100%;
+      min-height: 160px;
+      resize: none;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    .memo-input:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .btn-danger {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--rose-bg);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    .btn-save {
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: var(--accent-dark);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .readonly-hint {
+      display: none;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .readonly-hint.show {
+      display: block;
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hide {
+      display: none !important;
+    }
   </style>
 </head>
-<body class="min-h-screen pb-10 selection:bg-cyan-500 selection:text-white">
+<body>
 
-  <!-- 최상단 고정 헤더 -->
-  <header class="header-bar backdrop-blur-md shadow-sm">
-    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
-      <!-- 좌측: 파라곤하우스 제목 + 오늘 날짜 + 동기화 상태 -->
-      <div class="flex flex-col gap-1 min-w-0">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-base sm:text-lg font-extrabold tracking-tight text-main whitespace-nowrap">파라곤하우스</span>
-          <span id="todayDateLabel" class="text-xs font-semibold text-muted whitespace-nowrap">--</span>
-          <span id="todayHolidayTag" class="is-hidden text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-500 border border-rose-500/30 whitespace-nowrap"></span>
+  <!-- 상단 고정 헤더 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-col">
+        <div class="brand-row">
+          <span class="brand-title">파라곤하우스</span>
+          <span class="today-label" id="todayDateLabel">--</span>
+          <span class="pill holiday hide" id="todayHolidayTag"></span>
+          <span class="shift-badge hide" id="todayShiftBadge"></span>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="syncStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-500/30 bg-slate-500/10 text-muted whitespace-nowrap">
-            읽기 전용
-          </span>
+        <div>
+          <span class="pill" id="syncStatusBadge">읽기 전용</span>
         </div>
       </div>
 
-      <!-- 우측: 로그인/로그아웃 + 테마 토글 -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="btnGoogleLogin" type="button"
-          class="bg-cyan-600 hover:bg-cyan-500 text-white px-3 h-9 rounded-xl text-xs font-bold shadow transition active:scale-95 whitespace-nowrap">
-          Google 로그인
-        </button>
-        <div id="userChip" class="is-hidden items-center gap-1.5 subtle-box pl-2.5 pr-1 h-9 rounded-xl">
-          <span id="userColorDot" class="w-2 h-2 rounded-full shrink-0"></span>
-          <span id="userDisplayLabel" class="text-[11px] font-bold text-main max-w-[84px] sm:max-w-[120px] truncate"></span>
-          <button id="btnLogout" type="button"
-            class="px-2 h-7 rounded-lg text-[10px] font-bold text-rose-500 hover:bg-rose-500/10 transition whitespace-nowrap">
-            로그아웃
-          </button>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="btnGoogleLogin">Google 로그인</button>
+        <div class="user-chip" id="userChip">
+          <span class="dot" id="userColorDot"></span>
+          <span id="userDisplayLabel"></span>
+          <button type="button" class="btn-logout" id="btnLogout">로그아웃</button>
         </div>
-        <button id="btnThemeToggle" type="button" aria-label="테마 전환"
-          class="subtle-box w-9 h-9 rounded-xl flex items-center justify-center text-base hover:border-cyan-500 transition active:scale-95 shrink-0"
-          title="다크/라이트 테마 전환">
-          <span id="themeIcon">☀️</span>
-        </button>
+        <button type="button" class="btn-icon" id="btnThemeToggle" aria-label="테마 전환" title="다크/라이트 전환">☀️</button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
-
-    <!-- 비허용 계정 안내 배너 -->
-    <section id="accessDeniedBanner" class="is-hidden surface-card border-rose-500/40 rounded-2xl p-4 sm:p-5 text-center space-y-2.5">
-      <div class="text-sm sm:text-base font-extrabold text-rose-500">접근이 허용되지 않은 계정입니다</div>
-      <p class="text-xs text-muted leading-relaxed">
-        현재 로그인 계정(<span id="deniedEmailText" class="font-mono font-bold text-main"></span>)은 허용 목록에 없습니다.<br>
+  <main class="container">
+    <!-- 비허용 계정 안내 -->
+    <section class="card denied-box" id="accessDeniedBanner">
+      <div class="denied-title">접근이 허용되지 않은 계정입니다</div>
+      <div class="denied-text">
+        현재 계정(<strong id="deniedEmailText"></strong>)은 허용 목록에 없습니다.<br>
         허용된 Google 계정으로 다시 로그인해 주세요.
-      </p>
-      <button id="btnDeniedLogout" type="button"
-        class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95">
-        다른 계정으로 로그인
-      </button>
+      </div>
+      <button type="button" class="btn-danger" id="btnDeniedLogout">다른 계정으로 로그인</button>
     </section>
 
-    <!-- 로그인 전 읽기 전용 안내 바 -->
-    <section id="loginNoticeBar" class="surface-card rounded-2xl px-4 py-2.5">
-      <p class="text-xs text-muted">
-        로그인 전에는 <strong class="text-main">읽기 전용 미리보기</strong>입니다. Google 로그인 후 날짜를 눌러 공유 메모를 작성·수정할 수 있습니다.
-      </p>
+    <!-- 로그인 전 안내 -->
+    <section class="card notice-bar" id="loginNoticeBar">
+      로그인 전에는 <strong>읽기 전용 미리보기</strong>입니다. Google 로그인 후 날짜를 눌러 공유 메모를 작성·수정할 수 있습니다.
     </section>
 
     <!-- 월간 공유 달력 -->
-    <section class="surface-card rounded-2xl p-3 sm:p-5 shadow-lg overflow-hidden">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <button id="btnPrevMonth" type="button" aria-label="이전 달"
-            class="subtle-box w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold text-main hover:border-cyan-500 transition active:scale-95">
-            ‹
-          </button>
-          <h1 id="calendarMonthTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-main min-w-[104px] text-center">
-            ----.--
-          </h1>
-          <button id="btnNextMonth" type="button" aria-label="다음 달"
-            class="subtle-box w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold text-main hover:border-cyan-500 transition active:scale-95">
-            ›
-          </button>
+    <section class="card cal-card">
+      <div class="cal-toolbar">
+        <div class="nav-group">
+          <button type="button" class="btn-icon" id="btnPrevMonth" aria-label="이전 달">‹</button>
+          <h1 class="month-title" id="calendarMonthTitle">----.--</h1>
+          <button type="button" class="btn-icon" id="btnNextMonth" aria-label="다음 달">›</button>
         </div>
-
-        <button id="btnToday" type="button"
-          class="subtle-box px-3.5 h-9 rounded-xl text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 transition active:scale-95">
-          오늘
-        </button>
+        <div class="right-tools">
+          <label class="shift-toggle" title="2027년 2월 이후에도 교대 뱃지 표시">
+            <input type="checkbox" id="togglePostFebShift">
+            <span>2월~ 교대</span>
+          </label>
+          <button type="button" class="btn-today" id="btnToday">오늘</button>
+        </div>
       </div>
 
-      <!-- 요일 헤더 -->
-      <div class="grid grid-cols-7 gap-1 sm:gap-1.5 text-center text-[11px] font-bold mb-1.5">
-        <div class="text-rose-500 py-1">일</div>
-        <div class="text-muted py-1">월</div>
-        <div class="text-muted py-1">화</div>
-        <div class="text-muted py-1">수</div>
-        <div class="text-muted py-1">목</div>
-        <div class="text-muted py-1">금</div>
-        <div class="text-blue-500 py-1">토</div>
+      <div class="dow-row">
+        <div class="dow-sun">일</div>
+        <div>월</div>
+        <div>화</div>
+        <div>수</div>
+        <div>목</div>
+        <div>금</div>
+        <div class="dow-sat">토</div>
       </div>
 
-      <!-- 날짜 그리드 (스와이프 영역) -->
-      <div id="calendarSwipeArea" class="overflow-hidden">
-        <div id="calendarGrid" class="swipe-track grid grid-cols-7 gap-1 sm:gap-1.5"></div>
-      </div>
+      <div class="cal-grid" id="calendarGrid"></div>
 
-      <p class="text-[11px] text-faint mt-3 text-center">
-        날짜를 눌러 공유 메모를 확인·작성하세요. (좌우 스와이프 월 이동)
-      </p>
+      <p class="cal-hint">날짜를 눌러 공유 메모를 확인·작성하세요. (좌우 스와이프 월 이동)</p>
     </section>
-
   </main>
 
   <!-- 날짜별 공유 메모 한 장 모달 -->
-  <div id="memoModal" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle">
-    <div class="surface-card w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-start justify-between gap-3">
+  <div class="modal-backdrop" id="memoModal" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h2 id="modalDateTitle" class="text-lg font-extrabold text-main">--</h2>
-            <span id="modalHolidayTag" class="is-hidden text-[11px] font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-500"></span>
+          <div class="modal-title-row">
+            <h2 class="modal-title" id="modalDateTitle">--</h2>
+            <span class="pill holiday hide" id="modalHolidayTag"></span>
+            <span class="shift-badge hide" id="modalShiftBadge"></span>
           </div>
-          <p id="modalUpdatedMeta" class="text-[11px] text-muted mt-0.5">작성된 메모 없음</p>
+          <p class="modal-meta" id="modalUpdatedMeta">작성된 메모 없음</p>
         </div>
-        <button id="btnCloseModal" type="button" aria-label="닫기"
-          class="subtle-box w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-muted hover:text-main shrink-0">
-          ✕
-        </button>
+        <button type="button" class="btn-icon" id="btnCloseModal" aria-label="닫기">✕</button>
       </div>
 
-      <textarea id="modalMemoTextarea" rows="7" maxlength="1000"
-        placeholder="이 날짜의 공유 메모를 자유롭게 적어 주세요."
-        class="input-field w-full rounded-2xl p-3.5 text-sm leading-relaxed resize-none"></textarea>
+      <textarea class="memo-input" id="modalMemoTextarea" maxlength="1000" placeholder="이 날짜의 공유 메모를 자유롭게 적어 주세요."></textarea>
 
-      <div id="modalActionBar" class="flex items-center justify-between gap-2">
-        <button id="btnClearMemo" type="button"
-          class="subtle-box px-3.5 py-2.5 rounded-xl text-xs font-bold text-rose-500 hover:border-rose-500 transition active:scale-95">
-          비우기
-        </button>
-        <div class="flex items-center gap-2">
-          <button id="btnCancelModal" type="button"
-            class="subtle-box px-4 py-2.5 rounded-xl text-xs font-bold text-muted hover:text-main transition">
-            닫기
-          </button>
-          <button id="btnSaveMemo" type="button"
-            class="bg-cyan-600 hover:bg-cyan-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow transition active:scale-95">
-            저장
-          </button>
+      <div class="modal-actions" id="modalActionBar">
+        <button type="button" class="btn-danger" id="btnClearMemo">비우기</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn-ghost" id="btnCancelModal">닫기</button>
+          <button type="button" class="btn-save" id="btnSaveMemo">저장</button>
         </div>
       </div>
 
-      <div id="modalReadonlyHint" class="is-hidden text-center text-xs text-muted bg-slate-500/10 rounded-xl py-2.5 px-3">
+      <div class="readonly-hint" id="modalReadonlyHint">
         메모 작성·수정·삭제는 허용된 Google 계정으로 로그인한 뒤 사용할 수 있습니다.
       </div>
     </div>
   </div>
 
-  <!-- 토스트 알림 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-opacity duration-200">
-    <div id="toastText" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold shadow-xl whitespace-nowrap"></div>
-  </div>
+  <div class="toast" id="toast"></div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      deleteDoc,
-      onSnapshot,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+  <!-- Firebase Compat SDK (안정적인 일반 script 방식) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-    // =========================================================================
-    // 1. Firebase 연결 설정 및 허용 이메일 목록
-    // =========================================================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyDgvYsit8ALuuW7tV0zc7pt4Dp2NFXNWZM",
-      authDomain: "couple-calendar-b1f9e.firebaseapp.com",
-      projectId: "couple-calendar-b1f9e",
-      storageBucket: "couple-calendar-b1f9e.firebasestorage.app",
-      messagingSenderId: "818875548082",
-      appId: "1:818875548082:web:025cbe5e67603bb63064ab"
-    };
-
-    const ALLOWED_EMAILS = [
-      "matwu407@gmail.com",
-      "kyena1116@gmail.com"
-    ];
-
-    const MEMBER_PROFILES = {
-      "matwu407@gmail.com": { label: "남편", color: "#06b6d4" },
-      "kyena1116@gmail.com": { label: "와이프", color: "#ec4899" }
-    };
-
-    // =========================================================================
-    // 2. 2025~2028년 한국 법정 공휴일 및 대체공휴일
-    // =========================================================================
-    const HOLIDAYS = {
-      // 2025년
-      '2025-01-01': '신정',
-      '2025-01-28': '설날 연휴', '2025-01-29': '설날', '2025-01-30': '설날 연휴',
-      '2025-03-01': '삼일절', '2025-03-03': '대체공휴일',
-      '2025-05-01': '근로자의 날',
-      '2025-05-05': '어린이날·부처님오신날', '2025-05-06': '대체공휴일',
-      '2025-06-06': '현충일',
-      '2025-08-15': '광복절',
-      '2025-10-03': '개천절',
-      '2025-10-05': '추석 연휴', '2025-10-06': '추석', '2025-10-07': '추석 연휴', '2025-10-08': '대체공휴일',
-      '2025-10-09': '한글날',
-      '2025-12-25': '성탄절',
-
-      // 2026년
-      '2026-01-01': '신정',
-      '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
-      '2026-03-01': '삼일절', '2026-03-02': '대체공휴일',
-      '2026-05-01': '노동절',
-      '2026-05-05': '어린이날',
-      '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일',
-      '2026-06-06': '현충일',
-      '2026-08-15': '광복절', '2026-08-17': '대체공휴일',
-      '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
-      '2026-10-03': '개천절', '2026-10-05': '대체공휴일',
-      '2026-10-09': '한글날',
-      '2026-12-25': '성탄절',
-
-      // 2027년
-      '2027-01-01': '신정',
-      '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일',
-      '2027-03-01': '삼일절',
-      '2027-05-01': '노동절',
-      '2027-05-05': '어린이날',
-      '2027-05-13': '부처님오신날',
-      '2027-06-06': '현충일',
-      '2027-08-15': '광복절', '2027-08-16': '대체공휴일',
-      '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
-      '2027-10-03': '개천절', '2027-10-04': '대체공휴일',
-      '2027-10-09': '한글날', '2027-10-11': '대체공휴일',
-      '2027-12-25': '성탄절', '2027-12-27': '대체공휴일',
-
-      // 2028년 (관공서 공휴일 규정 기준 예상 포함)
-      '2028-01-01': '신정',
-      '2028-01-26': '설날 연휴', '2028-01-27': '설날', '2028-01-28': '설날 연휴',
-      '2028-03-01': '삼일절',
-      '2028-04-12': '국회의원 선거',
-      '2028-05-01': '노동절',
-      '2028-05-02': '부처님오신날',
-      '2028-05-05': '어린이날',
-      '2028-06-06': '현충일',
-      '2028-08-15': '광복절',
-      '2028-10-02': '추석 연휴', '2028-10-03': '추석·개천절', '2028-10-04': '추석 연휴', '2028-10-05': '대체공휴일',
-      '2028-10-09': '한글날',
-      '2028-12-25': '성탄절'
-    };
-
-    const DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
-    const STORAGE_KEY_THEME = 'paragon_house_theme';
-    const memStore = {};
-
-    function readStorage(k) {
-      try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] ?? null; }
-    }
-    function writeStorage(k, v) {
-      memStore[k] = v;
-      try { window.localStorage.setItem(k, v); } catch (e) {}
-    }
-
-    // =========================================================================
-    // 3. 앱 상태 & Firebase 초기화
-    // =========================================================================
-    const nowInit = new Date();
-    let viewYear = nowInit.getFullYear();
-    let viewMonth = nowInit.getMonth();
-    let currentUser = null;
-    let isAuthorized = false;
-    let memosMap = {};
-    let lastMemosSig = '';
-    let unsubMemos = null;
-    let activeModalYmd = null;
-    let toastTimer = null;
-    let swipeBlockedUntil = 0;
-
-    let app = null;
-    let auth = null;
-    let db = null;
-
-    try {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-    } catch (err) {
-      console.warn('Firebase init fallback:', err);
-    }
-
-    // =========================================================================
-    // 4. 유틸 함수
-    // =========================================================================
-    function pad2(n) { return String(n).padStart(2, '0'); }
-    function toYmd(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
-    function parseYmd(ymd) {
-      const [y, m, d] = ymd.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, ch => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[ch]));
-    }
-    function getMemberProfile(email) {
-      const normalized = (email || '').toLowerCase();
-      return MEMBER_PROFILES[normalized] || { label: normalized ? normalized.split('@')[0] : '공유', color: '#06b6d4' };
-    }
-    function formatUpdatedAt(ts) {
-      if (!ts) return '';
-      const d = typeof ts.toDate === 'function' ? ts.toDate() : (ts instanceof Date ? ts : null);
-      if (!d) return '';
-      return `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-    }
-
-    // =========================================================================
-    // 5. 테마 & 토스트
-    // =========================================================================
-    function applyTheme(theme) {
-      const html = document.documentElement;
-      const icon = document.getElementById('themeIcon');
-      const meta = document.getElementById('metaThemeColor');
-      if (theme === 'light') {
-        html.classList.remove('dark');
-        if (icon) icon.textContent = '🌙';
-        if (meta) meta.setAttribute('content', '#f1f5f9');
-      } else {
-        html.classList.add('dark');
-        if (icon) icon.textContent = '☀️';
-        if (meta) meta.setAttribute('content', '#06080d');
-      }
-      writeStorage(STORAGE_KEY_THEME, theme);
-    }
-
-    function showToast(msg) {
-      const wrap = document.getElementById('toast');
-      const txt = document.getElementById('toastText');
-      if (!wrap || !txt) return;
-      txt.textContent = msg;
-      wrap.style.opacity = '1';
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        wrap.style.opacity = '0';
-      }, 2400);
-    }
-
-    // 예상치 못한 런타임 에러를 조용히 삼키지 않고 화면에 표시
-    window.addEventListener('error', (e) => {
-      if (e && e.message) {
-        console.error('Runtime error:', e.message);
-      }
-    });
-
-    // =========================================================================
-    // 6. 인증 & Firestore 실시간 동기화 (memos/{YYYY-MM-DD})
-    // =========================================================================
-    function detachListeners() {
-      if (unsubMemos) { unsubMemos(); unsubMemos = null; }
-    }
-
-    function setSyncBadge(state, text) {
-      const el = document.getElementById('syncStatusBadge');
-      if (!el) return;
-      if (state === 'live') {
-        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 whitespace-nowrap';
-      } else if (state === 'denied') {
-        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-rose-500/40 bg-rose-500/15 text-rose-500 whitespace-nowrap';
-      } else if (state === 'error') {
-        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/15 text-amber-500 whitespace-nowrap';
-      } else {
-        el.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-500/30 bg-slate-500/10 text-muted whitespace-nowrap';
-      }
-      el.textContent = text;
-    }
-
-    function attachMemosListener() {
-      if (!db) return;
-      detachListeners();
-      setSyncBadge('live', '실시간 동기화 연결 중...');
-
-      try {
-        unsubMemos = onSnapshot(
-          collection(db, 'memos'),
-          (snap) => {
-            const next = {};
-            const sigParts = [];
-            snap.docs.forEach(d => {
-              const data = d.data();
-              if (data && typeof data.text === 'string' && data.text.trim().length > 0) {
-                next[d.id] = data;
-                sigParts.push(`${d.id}:${data.text}:${data.updatedByEmail || ''}`);
-              }
-            });
-            sigParts.sort();
-            const nextSig = sigParts.join('|');
-            memosMap = next;
-            setSyncBadge('live', '● 실시간 동기화 중');
-
-            // 실제 데이터가 바뀐 경우에만 달력 DOM을 다시 그려 터치/클릭 씹힘 방지
-            if (nextSig !== lastMemosSig) {
-              lastMemosSig = nextSig;
-              renderCalendar();
-            }
-          },
-          (err) => {
-            console.warn('memos snapshot error:', err);
-            setSyncBadge('error', '권한/네트워크 확인 필요');
-            showToast('Firestore 보안 규칙(memos)을 확인해 주세요.');
-          }
-        );
-      } catch (err) {
-        console.warn('attachMemosListener error:', err);
-        setSyncBadge('error', '동기화 오류');
-      }
-    }
-
-    function updateAuthUI() {
-      const loginBtn = document.getElementById('btnGoogleLogin');
-      const userChip = document.getElementById('userChip');
-      const userDot = document.getElementById('userColorDot');
-      const userLabel = document.getElementById('userDisplayLabel');
-      const notice = document.getElementById('loginNoticeBar');
-      const denied = document.getElementById('accessDeniedBanner');
-
-      if (!currentUser) {
-        loginBtn.classList.remove('is-hidden');
-        userChip.classList.add('is-hidden');
-        userChip.classList.remove('is-flex');
-        notice.classList.remove('is-hidden');
-        denied.classList.add('is-hidden');
-        setSyncBadge('readonly', '읽기 전용');
-        return;
-      }
-
-      const profile = getMemberProfile(currentUser.email);
-      loginBtn.classList.add('is-hidden');
-      userChip.classList.remove('is-hidden');
-      userChip.classList.add('is-flex');
-      userDot.style.backgroundColor = profile.color;
-      userLabel.textContent = profile.label;
-      notice.classList.add('is-hidden');
-
-      if (!isAuthorized) {
-        denied.classList.remove('is-hidden');
-        document.getElementById('deniedEmailText').textContent = currentUser.email || '';
-        setSyncBadge('denied', '접근 제한 계정');
-      } else {
-        denied.classList.add('is-hidden');
-      }
-    }
-
-    async function handleGoogleLogin() {
-      if (!auth) {
-        showToast('현재 미리보기 환경에서는 로그인을 실행할 수 없습니다.');
-        return;
-      }
-      try {
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        console.warn('Login error:', err);
-        if (err.code === 'auth/popup-blocked') {
-          showToast('팝업이 차단되었습니다. 브라우저에서 팝업을 허용해 주세요.');
-        } else if (err.code === 'auth/unauthorized-domain') {
-          showToast('Firebase 승인된 도메인에 현재 주소를 추가해 주세요.');
-        } else if (err.code !== 'auth/popup-closed-by-user') {
-          showToast('로그인하지 못했습니다. GitHub Pages 주소에서 실행해 주세요.');
-        }
-      }
-    }
-
-    async function handleLogout() {
-      if (!auth) return;
-      try {
-        await signOut(auth);
-        showToast('로그아웃되었습니다.');
-      } catch (err) {
-        console.warn('Logout error:', err);
-      }
-    }
-
-    // =========================================================================
-    // 7. 헤더 & 달력 렌더링
-    // =========================================================================
-    function renderHeader() {
-      const today = new Date();
-      const ymd = toYmd(today);
-      document.getElementById('todayDateLabel').textContent =
-        `${today.getMonth() + 1}월 ${today.getDate()}일 (${DOW_KO[today.getDay()]})`;
-
-      const hTag = document.getElementById('todayHolidayTag');
-      if (HOLIDAYS[ymd]) {
-        hTag.textContent = HOLIDAYS[ymd];
-        hTag.classList.remove('is-hidden');
-      } else {
-        hTag.classList.add('is-hidden');
-      }
-    }
-
-    function renderCalendar() {
-      document.getElementById('calendarMonthTitle').textContent = `${viewYear}.${pad2(viewMonth + 1)}`;
-
-      const grid = document.getElementById('calendarGrid');
-      const firstDay = new Date(viewYear, viewMonth, 1);
-      const startWeekday = firstDay.getDay();
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-      const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
-      const todayYmd = toYmd(new Date());
-      const totalCells = (startWeekday + daysInMonth > 35) ? 42 : 35;
-
-      const html = [];
-      for (let i = 0; i < totalCells; i++) {
-        let cellDate;
-        let isCurrentMonth = true;
-        if (i < startWeekday) {
-          cellDate = new Date(viewYear, viewMonth - 1, prevMonthDays - startWeekday + 1 + i);
-          isCurrentMonth = false;
-        } else if (i >= startWeekday + daysInMonth) {
-          cellDate = new Date(viewYear, viewMonth + 1, i - (startWeekday + daysInMonth) + 1);
-          isCurrentMonth = false;
-        } else {
-          cellDate = new Date(viewYear, viewMonth, i - startWeekday + 1);
-        }
-
-        const ymd = toYmd(cellDate);
-        const dow = cellDate.getDay();
-        const isToday = ymd === todayYmd;
-        const holiday = HOLIDAYS[ymd] || '';
-        const shortHoliday = holiday ? holiday.replace(' 연휴', '') : '';
-        const memo = memosMap[ymd] || null;
-        const author = memo ? getMemberProfile(memo.updatedByEmail) : null;
-
-        let dateColorClass = 'text-main';
-        if (dow === 0 || holiday) dateColorClass = 'text-rose-500';
-        else if (dow === 6) dateColorClass = 'text-blue-500';
-
-        const displayDay = (cellDate.getDate() === 1 && !isCurrentMonth)
-          ? `${cellDate.getMonth() + 1}.1`
-          : String(cellDate.getDate());
-
-        html.push(`
-          <button type="button" data-ymd="${ymd}"
-            class="cal-cell ${isCurrentMonth ? '' : 'cal-cell-other'} ${isToday ? 'cal-cell-today' : ''} rounded-xl p-1.5 sm:p-2 min-h-[78px] sm:min-h-[96px] flex flex-col items-start justify-start gap-1 text-left relative overflow-hidden">
-            <div class="w-full flex items-center justify-between gap-1 leading-none">
-              <span class="text-[11px] sm:text-xs font-bold ${dateColorClass}">${displayDay}</span>
-              ${memo ? `<span class="w-2 h-2 rounded-full shrink-0" style="background-color:${escapeHtml(author.color)}" title="${escapeHtml(memo.updatedBy || author.label)}"></span>` : ''}
-            </div>
-            ${shortHoliday ? `<span class="text-[9px] sm:text-[10px] font-semibold text-rose-500 leading-tight truncate max-w-full">${escapeHtml(shortHoliday)}</span>` : ''}
-            ${memo ? `
-              <div class="w-full mt-0.5 rounded-lg px-1.5 py-1 text-[9px] sm:text-[10.5px] font-medium leading-tight memo-preview text-main"
-                style="background-color:${escapeHtml(author.color)}20; border-left: 2.5px solid ${escapeHtml(author.color)};">
-                ${escapeHtml(memo.text)}
-              </div>
-            ` : ''}
-          </button>
-        `);
-      }
-
-      grid.innerHTML = html.join('');
-    }
-
-    // =========================================================================
-    // 8. 공유 메모 한 장 모달
-    // =========================================================================
-    function openMemoModal(ymd) {
-      activeModalYmd = ymd;
-      const d = parseYmd(ymd);
-      const holiday = HOLIDAYS[ymd] || '';
-      const memo = memosMap[ymd] || null;
-
-      document.getElementById('modalDateTitle').textContent =
-        `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW_KO[d.getDay()]})`;
-
-      const hTag = document.getElementById('modalHolidayTag');
-      if (holiday) {
-        hTag.textContent = holiday;
-        hTag.classList.remove('is-hidden');
-      } else {
-        hTag.classList.add('is-hidden');
-      }
-
-      const metaEl = document.getElementById('modalUpdatedMeta');
-      if (memo) {
-        const prof = getMemberProfile(memo.updatedByEmail);
-        const timeStr = formatUpdatedAt(memo.updatedAt);
-        metaEl.textContent = `마지막 수정: ${memo.updatedBy || prof.label}${timeStr ? ' · ' + timeStr : ''}`;
-      } else {
-        metaEl.textContent = '작성된 메모 없음';
-      }
-
-      const ta = document.getElementById('modalMemoTextarea');
-      ta.value = memo ? memo.text : '';
-      ta.disabled = !isAuthorized;
-
-      document.getElementById('modalActionBar').classList.toggle('is-hidden', !isAuthorized);
-      document.getElementById('modalReadonlyHint').classList.toggle('is-hidden', isAuthorized);
-      document.getElementById('btnClearMemo').classList.toggle('is-invisible', !memo);
-
-      const modal = document.getElementById('memoModal');
-      modal.classList.add('is-open');
-      if (isAuthorized) {
-        setTimeout(() => { try { ta.focus(); } catch (e) {} }, 60);
-      }
-    }
-
-    function closeMemoModal() {
-      const modal = document.getElementById('memoModal');
-      modal.classList.remove('is-open');
-      activeModalYmd = null;
-    }
-
-    async function saveMemo() {
-      if (!isAuthorized || !db || !activeModalYmd) return;
-      const text = document.getElementById('modalMemoTextarea').value.trim();
-      const ref = doc(db, 'memos', activeModalYmd);
-
-      try {
-        if (!text) {
-          await deleteDoc(ref);
-          showToast('메모를 비웠습니다.');
-        } else {
-          const email = (currentUser?.email || '').toLowerCase();
-          const prof = getMemberProfile(email);
-          await setDoc(ref, {
-            text,
-            updatedBy: prof.label,
-            updatedByEmail: email,
-            updatedAt: serverTimestamp()
-          });
-          showToast('메모를 저장했습니다.');
-        }
-        closeMemoModal();
-      } catch (err) {
-        console.warn('saveMemo error:', err);
-        showToast('저장 실패: Firestore 보안 규칙(memos)을 확인해 주세요.');
-      }
-    }
-
-    async function clearMemo() {
-      if (!isAuthorized || !db || !activeModalYmd) return;
-      try {
-        await deleteDoc(doc(db, 'memos', activeModalYmd));
-        showToast('메모를 삭제했습니다.');
-        closeMemoModal();
-      } catch (err) {
-        console.warn('clearMemo error:', err);
-        showToast('삭제에 실패했습니다.');
-      }
-    }
-
-    // =========================================================================
-    // 9. 월 이동 & 스와이프 & 이벤트 바인딩
-    // =========================================================================
-    function shiftMonth(delta) {
-      viewMonth += delta;
-      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-      renderCalendar();
-    }
-
-    function setupSwipe() {
-      const area = document.getElementById('calendarSwipeArea');
-      const track = document.getElementById('calendarGrid');
-      if (!area || !track) return;
-      let startX = 0, startY = 0, dx = 0, isSwiping = false;
-
-      area.addEventListener('touchstart', e => {
-        if (e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        dx = 0;
-        isSwiping = false;
-        track.style.transition = 'none';
-      }, { passive: true });
-
-      area.addEventListener('touchmove', e => {
-        if (e.touches.length !== 1) return;
-        dx = e.touches[0].clientX - startX;
-        const dy = e.touches[0].clientY - startY;
-        if (!isSwiping && Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          isSwiping = true;
-        }
-        if (isSwiping) track.style.transform = `translateX(${dx * 0.3}px)`;
-      }, { passive: true });
-
-      const finishSwipe = () => {
-        track.style.transition = 'transform 0.18s ease-out';
-        track.style.transform = 'translateX(0px)';
-        if (isSwiping) {
-          swipeBlockedUntil = Date.now() + 180;
-          if (Math.abs(dx) > 65) shiftMonth(dx < 0 ? 1 : -1);
-        }
-        isSwiping = false;
+  <!-- UI·달력·교대뱃지·모달 (Firebase와 독립적으로 먼저 동작) -->
+  <script>
+    (function () {
+      var ALLOWED_EMAILS = ['matwu407@gmail.com', 'kyena1116@gmail.com'];
+      var MEMBER_PROFILES = {
+        'matwu407@gmail.com': { label: '남편', color: '#06b6d4' },
+        'kyena1116@gmail.com': { label: '와이프', color: '#ec4899' }
       };
 
-      area.addEventListener('touchend', finishSwipe, { passive: true });
-      area.addEventListener('touchcancel', finishSwipe, { passive: true });
-    }
+      // 교대근무 주기 (기준일 2026-12-19 = MID / 인덱스 3, 2027-01-31까지 기본 표시)
+      var SHIFT_CYCLE = ['DAY', 'DAY', 'S/B', 'MID', 'MID/SWI', 'SWI', 'BRA', 'BRA'];
+      var ANCHOR_UTC = Date.UTC(2026, 11, 19);
+      var ANCHOR_INDEX = 3;
+      var SHIFT_CUTOFF_YMD = '2027-01-31';
+      var SHIFT_CLASS = {
+        'DAY': 'shift-DAY',
+        'S/B': 'shift-SB',
+        'MID': 'shift-MID',
+        'MID/SWI': 'shift-MIDSWI',
+        'SWI': 'shift-SWI',
+        'BRA': 'shift-BRA'
+      };
 
-    function bindEvents() {
-      document.getElementById('btnThemeToggle').addEventListener('click', () => {
-        const isDark = document.documentElement.classList.contains('dark');
-        applyTheme(isDark ? 'light' : 'dark');
-      });
-      document.getElementById('btnGoogleLogin').addEventListener('click', handleGoogleLogin);
-      document.getElementById('btnLogout').addEventListener('click', handleLogout);
-      document.getElementById('btnDeniedLogout').addEventListener('click', handleLogout);
-      document.getElementById('btnPrevMonth').addEventListener('click', () => shiftMonth(-1));
-      document.getElementById('btnNextMonth').addEventListener('click', () => shiftMonth(1));
-      document.getElementById('btnToday').addEventListener('click', () => {
-        const t = new Date();
-        viewYear = t.getFullYear();
-        viewMonth = t.getMonth();
-        renderCalendar();
-      });
+      var HOLIDAYS = {
+        // 2025년
+        '2025-01-01': '신정',
+        '2025-01-28': '설날 연휴', '2025-01-29': '설날', '2025-01-30': '설날 연휴',
+        '2025-03-01': '삼일절', '2025-03-03': '대체공휴일',
+        '2025-05-01': '근로자의 날',
+        '2025-05-05': '어린이날·부처님오신날', '2025-05-06': '대체공휴일',
+        '2025-06-06': '현충일',
+        '2025-08-15': '광복절',
+        '2025-10-03': '개천절',
+        '2025-10-05': '추석 연휴', '2025-10-06': '추석', '2025-10-07': '추석 연휴', '2025-10-08': '대체공휴일',
+        '2025-10-09': '한글날',
+        '2025-12-25': '성탄절',
+        // 2026년
+        '2026-01-01': '신정',
+        '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
+        '2026-03-01': '삼일절', '2026-03-02': '대체공휴일',
+        '2026-05-01': '노동절',
+        '2026-05-05': '어린이날',
+        '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일',
+        '2026-06-06': '현충일',
+        '2026-08-15': '광복절', '2026-08-17': '대체공휴일',
+        '2026-09-24': '추석 연휴', '2026-09-25': '추석', '2026-09-26': '추석 연휴',
+        '2026-10-03': '개천절', '2026-10-05': '대체공휴일',
+        '2026-10-09': '한글날',
+        '2026-12-25': '성탄절',
+        // 2027년
+        '2027-01-01': '신정',
+        '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴', '2027-02-09': '대체공휴일',
+        '2027-03-01': '삼일절',
+        '2027-05-01': '노동절',
+        '2027-05-05': '어린이날',
+        '2027-05-13': '부처님오신날',
+        '2027-06-06': '현충일',
+        '2027-08-15': '광복절', '2027-08-16': '대체공휴일',
+        '2027-09-14': '추석 연휴', '2027-09-15': '추석', '2027-09-16': '추석 연휴',
+        '2027-10-03': '개천절', '2027-10-04': '대체공휴일',
+        '2027-10-09': '한글날', '2027-10-11': '대체공휴일',
+        '2027-12-25': '성탄절', '2027-12-27': '대체공휴일',
+        // 2028년
+        '2028-01-01': '신정',
+        '2028-01-26': '설날 연휴', '2028-01-27': '설날', '2028-01-28': '설날 연휴',
+        '2028-03-01': '삼일절',
+        '2028-04-12': '국회의원 선거',
+        '2028-05-01': '노동절',
+        '2028-05-02': '부처님오신날',
+        '2028-05-05': '어린이날',
+        '2028-06-06': '현충일',
+        '2028-08-15': '광복절',
+        '2028-10-02': '추석 연휴', '2028-10-03': '추석·개천절', '2028-10-04': '추석 연휴', '2028-10-05': '대체공휴일',
+        '2028-10-09': '한글날',
+        '2028-12-25': '성탄절'
+      };
 
-      document.getElementById('calendarGrid').addEventListener('click', e => {
-        if (Date.now() < swipeBlockedUntil) return;
-        const btn = e.target.closest('button[data-ymd]');
-        if (btn && btn.dataset.ymd) openMemoModal(btn.dataset.ymd);
-      });
+      var DOW_KO = ['일', '월', '화', '수', '목', '금', '토'];
+      var THEME_KEY = 'paragon_house_theme';
+      var POST_FEB_KEY = 'paragon_house_post_feb_shift';
 
-      document.getElementById('btnCloseModal').addEventListener('click', closeMemoModal);
-      document.getElementById('btnCancelModal').addEventListener('click', closeMemoModal);
-      document.getElementById('btnSaveMemo').addEventListener('click', saveMemo);
-      document.getElementById('btnClearMemo').addEventListener('click', clearMemo);
-      document.getElementById('memoModal').addEventListener('click', e => {
-        if (e.target.id === 'memoModal') closeMemoModal();
-      });
+      var now = new Date();
+      var state = {
+        viewYear: now.getFullYear(),
+        viewMonth: now.getMonth(),
+        showPostFebShift: false,
+        currentUser: null,
+        isAuthorized: false,
+        memosMap: {},
+        activeYmd: null,
+        auth: null,
+        db: null,
+        unsubMemos: null,
+        lastSig: '',
+        toastTimer: null
+      };
 
-      // ESC 키로 모달 닫기
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && activeModalYmd) closeMemoModal();
-      });
+      function $(id) { return document.getElementById(id); }
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      function toYmd(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+      function parseYmd(ymd) {
+        var p = ymd.split('-');
+        return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      }
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+      function readStore(k) {
+        try { return window.localStorage.getItem(k); } catch (e) { return null; }
+      }
+      function writeStore(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      }
+      function getProfile(email) {
+        var norm = String(email || '').toLowerCase();
+        return MEMBER_PROFILES[norm] || { label: norm ? norm.split('@')[0] : '공유', color: '#06b6d4' };
+      }
+      function fmtTs(ts) {
+        if (!ts) return '';
+        var d = (typeof ts.toDate === 'function') ? ts.toDate() : (ts instanceof Date ? ts : null);
+        if (!d) return '';
+        return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      }
+      function getShiftCode(date) {
+        var targetUtc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+        var diffDays = Math.round((targetUtc - ANCHOR_UTC) / 86400000);
+        var idx = ((ANCHOR_INDEX + diffDays) % SHIFT_CYCLE.length + SHIFT_CYCLE.length) % SHIFT_CYCLE.length;
+        return SHIFT_CYCLE[idx];
+      }
+      function shouldShowShift(ymd) {
+        return ymd <= SHIFT_CUTOFF_YMD || state.showPostFebShift;
+      }
 
-      try { setupSwipe(); } catch (err) { console.warn('setupSwipe error:', err); }
-    }
+      function showToast(msg) {
+        var el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
 
-    function init() {
-      // 모든 이벤트 핸들러를 렌더링·인증보다 먼저 연결해 어떤 상황에서도 버튼이 먹통이 되지 않게 함
-      bindEvents();
-      applyTheme(readStorage(STORAGE_KEY_THEME) || 'dark');
-      updateAuthUI();
-      renderHeader();
-      renderCalendar();
+      function applyTheme(theme) {
+        var t = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        $('btnThemeToggle').textContent = t === 'light' ? '🌙' : '☀️';
+        var meta = $('metaThemeColor');
+        if (meta) meta.setAttribute('content', t === 'light' ? '#f1f5f9' : '#06080d');
+        writeStore(THEME_KEY, t);
+      }
 
-      if (auth) {
-        onAuthStateChanged(auth, (user) => {
-          currentUser = user;
-          const email = (user?.email || '').toLowerCase();
-          isAuthorized = !!(user && ALLOWED_EMAILS.map(e => e.toLowerCase()).includes(email));
-          updateAuthUI();
+      function setSync(kind, text) {
+        var el = $('syncStatusBadge');
+        el.className = 'pill' + (kind === 'live' ? ' live' : kind === 'error' ? ' error' : '');
+        el.textContent = text;
+      }
 
-          if (isAuthorized) {
-            attachMemosListener();
+      function updateAuthUI() {
+        var loginBtn = $('btnGoogleLogin');
+        var chip = $('userChip');
+        var notice = $('loginNoticeBar');
+        var denied = $('accessDeniedBanner');
+
+        if (!state.currentUser) {
+          loginBtn.classList.remove('hide');
+          chip.classList.remove('show');
+          notice.classList.remove('hide');
+          denied.classList.remove('show');
+          setSync('readonly', '읽기 전용');
+          return;
+        }
+
+        var prof = getProfile(state.currentUser.email);
+        loginBtn.classList.add('hide');
+        chip.classList.add('show');
+        $('userColorDot').style.backgroundColor = prof.color;
+        $('userDisplayLabel').textContent = prof.label;
+        notice.classList.add('hide');
+
+        if (!state.isAuthorized) {
+          denied.classList.add('show');
+          $('deniedEmailText').textContent = state.currentUser.email || '';
+          setSync('error', '접근 제한 계정');
+        } else {
+          denied.classList.remove('show');
+        }
+      }
+
+      function renderHeader() {
+        var t = new Date();
+        var ymd = toYmd(t);
+        $('todayDateLabel').textContent = (t.getMonth() + 1) + '월 ' + t.getDate() + '일 (' + DOW_KO[t.getDay()] + ')';
+
+        var ht = $('todayHolidayTag');
+        if (HOLIDAYS[ymd]) {
+          ht.textContent = HOLIDAYS[ymd];
+          ht.classList.remove('hide');
+        } else {
+          ht.classList.add('hide');
+        }
+
+        var sb = $('todayShiftBadge');
+        if (shouldShowShift(ymd)) {
+          var code = getShiftCode(t);
+          sb.className = 'shift-badge ' + SHIFT_CLASS[code];
+          sb.textContent = code;
+        } else {
+          sb.className = 'shift-badge hide';
+        }
+      }
+
+      function renderCalendar() {
+        $('calendarMonthTitle').textContent = state.viewYear + '.' + pad2(state.viewMonth + 1);
+        var grid = $('calendarGrid');
+        var first = new Date(state.viewYear, state.viewMonth, 1);
+        var startDow = first.getDay();
+        var dim = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+        var prevDim = new Date(state.viewYear, state.viewMonth, 0).getDate();
+        var todayYmd = toYmd(new Date());
+        var total = (startDow + dim > 35) ? 42 : 35;
+
+        var parts = [];
+        for (var i = 0; i < total; i++) {
+          var d;
+          var inMonth = true;
+          if (i < startDow) {
+            d = new Date(state.viewYear, state.viewMonth - 1, prevDim - startDow + 1 + i);
+            inMonth = false;
+          } else if (i >= startDow + dim) {
+            d = new Date(state.viewYear, state.viewMonth + 1, i - (startDow + dim) + 1);
+            inMonth = false;
           } else {
-            detachListeners();
-            memosMap = {};
-            lastMemosSig = '';
-            renderCalendar();
+            d = new Date(state.viewYear, state.viewMonth, i - startDow + 1);
+          }
+
+          var ymd = toYmd(d);
+          var dow = d.getDay();
+          var hol = HOLIDAYS[ymd] || '';
+          var shortHol = hol ? hol.replace(' 연휴', '') : '';
+          var memo = state.memosMap[ymd] || null;
+          var prof = memo ? getProfile(memo.updatedByEmail) : null;
+          var numCls = 'day-num' + ((dow === 0 || hol) ? ' sun' : (dow === 6 ? ' sat' : ''));
+          var label = (d.getDate() === 1 && !inMonth) ? ((d.getMonth() + 1) + '.1') : String(d.getDate());
+          var shiftHtml = '';
+          if (shouldShowShift(ymd)) {
+            var code = getShiftCode(d);
+            shiftHtml = '<span class="shift-badge ' + SHIFT_CLASS[code] + '">' + code + '</span>';
+          }
+
+          parts.push(
+            '<button type="button" class="cell' + (inMonth ? '' : ' other') + (ymd === todayYmd ? ' today' : '') + '" data-ymd="' + ymd + '">' +
+              '<div class="cell-top">' +
+                '<span class="' + numCls + '">' + label + '</span>' +
+                (memo ? '<span class="dot" style="background:' + esc(prof.color) + '"></span>' : '') +
+              '</div>' +
+              shiftHtml +
+              (shortHol ? '<span class="hol-text">' + esc(shortHol) + '</span>' : '') +
+              (memo ? '<div class="memo-chip" style="background:' + esc(prof.color) + '28;border-left:2.5px solid ' + esc(prof.color) + ';">' + esc(memo.text) + '</div>' : '') +
+            '</button>'
+          );
+        }
+        grid.innerHTML = parts.join('');
+      }
+
+      function openModal(ymd) {
+        state.activeYmd = ymd;
+        var d = parseYmd(ymd);
+        var memo = state.memosMap[ymd] || null;
+        var hol = HOLIDAYS[ymd] || '';
+
+        $('modalDateTitle').textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW_KO[d.getDay()] + ')';
+        var ht = $('modalHolidayTag');
+        if (hol) {
+          ht.textContent = hol;
+          ht.classList.remove('hide');
+        } else {
+          ht.classList.add('hide');
+        }
+
+        var msb = $('modalShiftBadge');
+        if (shouldShowShift(ymd)) {
+          var code = getShiftCode(d);
+          msb.className = 'shift-badge ' + SHIFT_CLASS[code];
+          msb.textContent = code;
+        } else {
+          msb.className = 'shift-badge hide';
+        }
+
+        if (memo) {
+          var prof = getProfile(memo.updatedByEmail);
+          var ts = fmtTs(memo.updatedAt);
+          $('modalUpdatedMeta').textContent = '마지막 수정: ' + (memo.updatedBy || prof.label) + (ts ? ' · ' + ts : '');
+        } else {
+          $('modalUpdatedMeta').textContent = '작성된 메모 없음';
+        }
+
+        var ta = $('modalMemoTextarea');
+        ta.value = memo ? memo.text : '';
+        ta.disabled = !state.isAuthorized;
+
+        $('modalActionBar').classList.toggle('hide', !state.isAuthorized);
+        $('modalReadonlyHint').classList.toggle('show', !state.isAuthorized);
+        $('btnClearMemo').style.visibility = memo ? 'visible' : 'hidden';
+
+        $('memoModal').classList.add('open');
+      }
+
+      function closeModal() {
+        $('memoModal').classList.remove('open');
+        state.activeYmd = null;
+      }
+
+      function shiftMonth(delta) {
+        state.viewMonth += delta;
+        if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear -= 1; }
+        if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear += 1; }
+        renderCalendar();
+      }
+
+      function saveMemo() {
+        if (!state.isAuthorized || !state.db || !state.activeYmd) {
+          showToast('Google 로그인 후 저장할 수 있습니다.');
+          return;
+        }
+        var ymd = state.activeYmd;
+        var text = $('modalMemoTextarea').value.trim();
+        var ref = state.db.collection('memos').doc(ymd);
+
+        if (!text) {
+          ref.delete().then(function () {
+            showToast('메모를 비웠습니다.');
+            closeModal();
+          }).catch(function () {
+            showToast('삭제 실패: Firestore 보안 규칙을 확인해 주세요.');
+          });
+          return;
+        }
+
+        var email = String(state.currentUser.email || '').toLowerCase();
+        var prof = getProfile(email);
+        ref.set({
+          text: text,
+          updatedBy: prof.label,
+          updatedByEmail: email,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(function () {
+          showToast('메모를 저장했습니다.');
+          closeModal();
+        }).catch(function () {
+          showToast('저장 실패: Firestore 보안 규칙(memos)을 확인해 주세요.');
+        });
+      }
+
+      function clearMemo() {
+        if (!state.isAuthorized || !state.db || !state.activeYmd) return;
+        state.db.collection('memos').doc(state.activeYmd).delete().then(function () {
+          showToast('메모를 삭제했습니다.');
+          closeModal();
+        }).catch(function () {
+          showToast('삭제에 실패했습니다.');
+        });
+      }
+
+      function handleLogin() {
+        if (!state.auth) {
+          showToast('현재 환경에서는 Google 로그인을 열 수 없습니다.');
+          return;
+        }
+        var provider = new firebase.auth.GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        state.auth.signInWithPopup(provider).catch(function (err) {
+          if (err && err.code === 'auth/popup-blocked') {
+            showToast('팝업이 차단되었습니다. 팝업 허용 후 다시 눌러 주세요.');
+          } else if (err && err.code === 'auth/unauthorized-domain') {
+            showToast('Firebase 승인된 도메인에 현재 주소를 추가해 주세요.');
+          } else if (!err || err.code !== 'auth/popup-closed-by-user') {
+            showToast('로그인하지 못했습니다. GitHub Pages 주소에서 열어 주세요.');
           }
         });
       }
-    }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
-    } else {
-      init();
-    }
+      function handleLogout() {
+        if (!state.auth) return;
+        state.auth.signOut().then(function () {
+          showToast('로그아웃되었습니다.');
+        }).catch(function () {});
+      }
+
+      // 기본 UI 초기화 및 이벤트 먼저 바인딩
+      state.showPostFebShift = readStore(POST_FEB_KEY) === '1';
+      $('togglePostFebShift').checked = state.showPostFebShift;
+      applyTheme(readStore(THEME_KEY) || 'dark');
+      renderHeader();
+      renderCalendar();
+      updateAuthUI();
+
+      $('btnThemeToggle').addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'light' ? 'dark' : 'light');
+      });
+      $('togglePostFebShift').addEventListener('change', function () {
+        state.showPostFebShift = this.checked;
+        writeStore(POST_FEB_KEY, state.showPostFebShift ? '1' : '0');
+        renderHeader();
+        renderCalendar();
+      });
+      $('btnPrevMonth').addEventListener('click', function () { shiftMonth(-1); });
+      $('btnNextMonth').addEventListener('click', function () { shiftMonth(1); });
+      $('btnToday').addEventListener('click', function () {
+        var t = new Date();
+        state.viewYear = t.getFullYear();
+        state.viewMonth = t.getMonth();
+        renderCalendar();
+      });
+      $('btnGoogleLogin').addEventListener('click', handleLogin);
+      $('btnLogout').addEventListener('click', handleLogout);
+      $('btnDeniedLogout').addEventListener('click', handleLogout);
+
+      $('calendarGrid').addEventListener('click', function (e) {
+        var target = e.target;
+        while (target && target !== this) {
+          if (target.getAttribute && target.getAttribute('data-ymd')) {
+            openModal(target.getAttribute('data-ymd'));
+            return;
+          }
+          target = target.parentNode;
+        }
+      });
+
+      $('btnCloseModal').addEventListener('click', closeModal);
+      $('btnCancelModal').addEventListener('click', closeModal);
+      $('btnSaveMemo').addEventListener('click', saveMemo);
+      $('btnClearMemo').addEventListener('click', clearMemo);
+      $('memoModal').addEventListener('click', function (e) {
+        if (e.target === $('memoModal')) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && state.activeYmd) closeModal();
+      });
+
+      // 좌우 스와이프 월 이동 (70px 이상만 이동)
+      (function () {
+        var grid = $('calendarGrid');
+        var sx = 0, sy = 0;
+        grid.addEventListener('touchstart', function (e) {
+          if (e.touches.length === 1) {
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        grid.addEventListener('touchend', function (e) {
+          if (e.changedTouches.length === 1) {
+            var dx = e.changedTouches[0].clientX - sx;
+            var dy = e.changedTouches[0].clientY - sy;
+            if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+              shiftMonth(dx < 0 ? 1 : -1);
+            }
+          }
+        }, { passive: true });
+      })();
+
+      // Firebase 연결
+      try {
+        if (typeof firebase !== 'undefined' && firebase.initializeApp) {
+          firebase.initializeApp({
+            apiKey: 'AIzaSyDgvYsit8ALuuW7tV0zc7pt4Dp2NFXNWZM',
+            authDomain: 'couple-calendar-b1f9e.firebaseapp.com',
+            projectId: 'couple-calendar-b1f9e',
+            storageBucket: 'couple-calendar-b1f9e.firebasestorage.app',
+            messagingSenderId: '818875548082',
+            appId: '1:818875548082:web:025cbe5e67603bb63064ab'
+          });
+          state.auth = firebase.auth();
+          state.db = firebase.firestore();
+
+          state.auth.onAuthStateChanged(function (user) {
+            state.currentUser = user || null;
+            var email = String((user && user.email) || '').toLowerCase();
+            state.isAuthorized = !!(user && ALLOWED_EMAILS.indexOf(email) !== -1);
+            updateAuthUI();
+
+            if (state.unsubMemos) {
+              state.unsubMemos();
+              state.unsubMemos = null;
+            }
+
+            if (state.isAuthorized) {
+              setSync('live', '동기화 연결 중...');
+              state.unsubMemos = state.db.collection('memos').onSnapshot(
+                function (snap) {
+                  var next = {};
+                  var sigs = [];
+                  snap.forEach(function (doc) {
+                    var data = doc.data();
+                    if (data && typeof data.text === 'string' && data.text.trim().length > 0) {
+                      next[doc.id] = data;
+                      sigs.push(doc.id + ':' + data.text + ':' + (data.updatedByEmail || ''));
+                    }
+                  });
+                  sigs.sort();
+                  var sig = sigs.join('|');
+                  state.memosMap = next;
+                  setSync('live', '● 실시간 동기화 중');
+                  if (sig !== state.lastSig) {
+                    state.lastSig = sig;
+                    renderCalendar();
+                  }
+                },
+                function () {
+                  setSync('error', '권한/네트워크 확인 필요');
+                  showToast('Firestore 보안 규칙(memos)을 확인해 주세요.');
+                }
+              );
+            } else {
+              state.memosMap = {};
+              state.lastSig = '';
+              renderCalendar();
+            }
+          });
+        }
+      } catch (e) {
+        setSync('readonly', '읽기 전용');
+      }
+    })();
   </script>
 </body>
 </html>
